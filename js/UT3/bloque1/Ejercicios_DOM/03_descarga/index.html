@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centro de descargas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Centro de descargas</h1>
+    <p>«Iniciar descarga» muestra un error simulado. «Reintentar» solo aparece dentro del error y lo sustituye por una confirmación verde. «Nueva descarga», dentro de la confirmación, recupera la pantalla inicial y limpia los estilos del aviso.</p>
+    <p id="mensaje" class="mensaje" role="status">Preparado para descargar.</p>
+    <section id="inicio" class="panel">
+      <h2>Archivo listo para descargar</h2>
+      <button id="botonIniciar" type="button">Iniciar descarga</button>
+    </section>
+    <section id="panelError" class="panel" hidden>
+      <h2>Error de descarga</h2>
+      <button id="botonReintentar" type="button">Reintentar</button>
+    </section>
+    <section id="confirmacion" class="panel" hidden>
+      <h2>Descarga completada</h2>
+      <button id="botonNueva" type="button">Nueva descarga</button>
+    </section>
+  </main>
+</body>
+</html>

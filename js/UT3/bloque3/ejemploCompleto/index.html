@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parte de trabajo de soporte técnico</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Parte de trabajo de soporte técnico</h1>
+
+    <!-- MENÚ -->
+    <section id="menu">
+      <div class="acciones">
+        <button id="abrir-registro" type="button">Registrar trabajo</button>
+        <button id="abrir-consulta" type="button">Consultar turno</button>
+        <button id="cerrar-turno" type="button">Cerrar turno</button>
+      </div>
+    </section>
+
+    <!-- REGISTRO / EDICIÓN (la misma ficha sirve para las dos cosas) -->
+    <section id="registro" hidden>
+      <h2 id="rotulo">Registrar trabajo</h2>
+      <form id="formulario">
+        <div class="campo">
+          <label for="equipo">Nombre del equipo</label>
+          <input id="equipo" name="equipo" type="text">
+        </div>
+        <div class="campo">
+          <label for="tipo">Tipo de trabajo</label>
+          <select id="tipo" name="tipo">
+            <option value="">Elige un tipo</option>
+            <option value="Revisión remota">Revisión remota (1 hora)</option>
+            <option value="Intervención presencial">Intervención presencial (2 horas)</option>
+          </select>
+        </div>
+        <div class="acciones">
+          <button id="guardar" type="submit">Guardar trabajo</button>
+          <button id="limpiar" type="button">Limpiar campos</button>
+          <button id="volver-registro" class="volver" type="button">Volver al menú</button>
+        </div>
+      </form>
+      <p id="mensaje" role="status"></p>
+    </section>
+
+    <!-- CONSULTA: datos + listado con buscador -->
+    <section id="consulta" hidden>
+      <h2>Consultar turno</h2>
+      <dl>
+        <div><dt>Horas disponibles</dt><dd id="horas-disponibles">5</dd></div>
+        <div><dt>Trabajos registrados</dt><dd id="total">0</dd></div>
+      </dl>
+
+      <label for="buscar">Buscar equipo</label>
+      <input id="buscar" type="search">
+
+      <table>
+        <thead>
+          <tr><th>Equipo</th><th>Tipo</th><th>Horas</th><th>Acciones</th></tr>
+        </thead>
+        <tbody id="cuerpo"></tbody>
+      </table>
+      <p id="resumen"></p>
+
+      <button id="volver-consulta" class="volver" type="button">Volver al menú</button>
+    </section>
+
+    <!-- DESPEDIDA -->
+    <section id="despedida" hidden>
+      <p>Turno cerrado. Gracias por registrar los trabajos.</p>
+    </section>
+  </main>
+</body>
+</html>

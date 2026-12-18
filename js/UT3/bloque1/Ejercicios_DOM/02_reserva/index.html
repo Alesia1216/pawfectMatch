@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserva de una mesa</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Reserva de una mesa</h1>
+    <p>«Abrir reserva» muestra la solicitud y limpia el aviso anterior. «Guardar» cierra la solicitud y muestra una confirmación verde. «Cancelar» la cierra y muestra un aviso neutro. Ambos botones están dentro de la solicitud. El guardado es simulado.</p>
+    <p id="mensaje" class="mensaje" role="status">Reserva pendiente.</p>
+    <button id="botonAbrir" type="button">Abrir reserva</button>
+    <section id="solicitud" class="panel" hidden>
+      <h2>Solicitud de mesa para dos</h2>
+      <button id="botonGuardar" type="button">Guardar</button>
+      <button id="botonCancelar" type="button">Cancelar</button>
+    </section>
+    <section id="resultado" class="panel" hidden>
+      <h2>Resultado</h2>
+    </section>
+  </main>
+</body>
+</html>

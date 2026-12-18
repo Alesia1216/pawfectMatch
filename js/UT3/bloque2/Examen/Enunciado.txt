@@ -1,0 +1,89 @@
+EXAMEN PRÁCTICO DE DESARROLLO DE INTERFACES
+DOM, formularios, objetos y arrays
+
+Tiempo total: 110 minutos. Puntuación: 10 puntos.
+
+En el 01 crea un único archivo, 01_mapa.html. Escribe el JavaScript en
+una etiqueta <script> al final del <body>. Puedes usar los estilos del
+navegador. Se evalúa el funcionamiento.
+
+En el 02, 03 y 04 tienes el HTML y el CSS preparados. Consulta los id
+y las clases que ya existen y escribe tu código solo en app.js.
+Entrega 01_mapa.html y las tres carpetas del examen con sus archivos.
+
+
+
+01. MOSTRAR Y CERRAR EL MAPA (2 puntos)
+
+Crea un botón «Mostrar mapa» y un panel oculto que contenga el texto
+«La entrada está junto al puente» y un botón «Cerrar mapa». Un
+párrafo con ese texto basta para representar el mapa.
+
+- Al pulsar «Mostrar mapa», debe verse el panel con su texto y su botón.
+- Al pulsar «Cerrar mapa», se oculta el panel completo y el botón
+  «Mostrar mapa» sigue visible.
+- Prueba la secuencia abrir, cerrar y volver a abrir. Al recargar,
+  la página debe volver al estado inicial con el mapa oculto.
+
+02. MODO DE UNA SALA (1 punto)
+
+Al abrir, el indicador dice «Sin seleccionar». Con «Lectura», cambia el
+mensaje a «Modo lectura» y aplica al indicador la clase .lectura
+(borde azul). Con «Proyección», cambia el mensaje a «Modo proyección»
+y aplica .proyeccion (borde violeta). Al cambiar de modo, el indicador
+debe quedarse solo con la clase del nuevo modo, además de su clase base.
+Prueba Lectura, Proyección y Lectura otra vez.
+
+03. CONFIRMAR UNA VISITA (1 punto)
+
+Al enviar, lee el nombre y el turno. Si el nombre está vacío o solo
+tiene espacios, muestra «Escribe tu nombre». Si no se ha elegido turno,
+muestra «Elige un turno». En ambos casos conserva lo que ya se había
+rellenado. Si los dos datos son válidos, muestra una confirmación con
+el nombre y el turno y devuelve los campos a su estado inicial.
+
+04. PARTE DE TRABAJO DE SOPORTE TÉCNICO (6 puntos)
+
+El equipo de soporte dispone de 5 horas libres en el turno. Usa el
+parte para registrar trabajos realizados. Una revisión remota ocupa
+1 hora y una intervención presencial ocupa 2 horas.
+
+A. Navegación (1,5 puntos)
+Al cargar se ve el menú. «Registrar trabajo» y «Consultar turno» abren
+su sección y ocultan el menú. En ambas secciones, «Volver al menú»
+recupera el menú. Los trabajos y las horas se conservan al cambiar de
+sección.
+
+B. Formulario y horas disponibles (1,5 puntos)
+Al enviar, comprueba el nombre del equipo y el tipo de trabajo. Si el
+nombre está vacío o solo contiene espacios, o si no se ha elegido el
+tipo, muestra un aviso. Si el trabajo requiere más horas de las que
+quedan, muestra «No hay horas suficientes para este trabajo».
+En esos casos conserva los campos, las horas y los registros. Si el
+trabajo requiere exactamente las horas que quedan, debe aceptarse.
+
+C. Guardar un trabajo (1,5 puntos)
+Cada envío válido añade al array un objeto con id, equipo, tipo y horas.
+Los id empiezan en 1 y solo avanzan con los registros válidos.
+Descuenta las horas del turno, muestra una confirmación y limpia los
+campos después de guardar.
+
+D. Consultar turno (1 punto)
+Al abrir la consulta, actualiza en pantalla las horas disponibles y el
+número de trabajos registrados. Usa length para el total y
+console.table() para ver los datos completos del array en la consola.
+
+E. Cerrar turno (0,5 puntos)
+Al pulsar «Cerrar turno», oculta todo el panel de trabajo. Debe quedar
+visible solo «Turno cerrado. Gracias por registrar los trabajos».
+
+Prueba final del ejercicio 04
+- Consulta el turno al empezar. Debe mostrar 5 horas y 0 trabajos.
+- Registra dos intervenciones presenciales, por ejemplo, en «PC de
+  recepción» e «Impresora de administración». Debe quedar 1 hora y
+  deben constar 2 trabajos.
+- Intenta registrar otra intervención presencial. Debe aparecer el
+  aviso y deben seguir constando 1 hora y 2 trabajos.
+- Registra una revisión remota. Deben quedar 0 horas y 3 trabajos,
+  con los id 1, 2 y 3 en la consola.
+- Vuelve al menú y cierra el turno.

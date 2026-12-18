@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha de préstamo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Ficha de préstamo</h1>
+    <p>«Ver préstamo» muestra la ficha y resalta ese botón. «Cerrar ficha», dentro del panel, lo oculta, quita el resaltado y recupera el mensaje inicial. Actualiza el mensaje al abrir.</p>
+    <p id="mensaje" class="mensaje" role="status">La ficha está cerrada.</p>
+    <button id="botonVer" type="button">Ver préstamo</button>
+    <section id="ficha" class="panel" hidden>
+      <h2>Devolución prevista · viernes</h2>
+      <button id="botonCerrar" type="button">Cerrar ficha</button>
+    </section>
+  </main>
+</body>
+</html>

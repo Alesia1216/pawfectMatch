@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicitud de impresión</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="area">Imprenta</p>
+    <h1>Solicitud de impresión</h1>
+    <p>El cliente indica qué archivo quiere imprimir y en qué formato.</p>
+
+    <form id="formulario">
+      <div class="campo">
+        <label for="archivo">Nombre del archivo</label>
+        <input id="archivo" name="archivo" type="text" placeholder="Ej. Cartel de la feria">
+      </div>
+      <div class="campo">
+        <label for="formato">Formato</label>
+        <select id="formato" name="formato">
+          <option value="">Elige una opción</option>
+          <option value="A4">A4</option>
+          <option value="A3">A3</option>
+          <option value="A2">A2</option>
+        </select>
+      </div>
+      <button type="submit">Solicitar</button>
+    </form>
+    <p id="mensaje" role="status"></p>
+
+    <section class="instrucciones" aria-labelledby="enunciado">
+      <h2 id="enunciado">Enunciado</h2>
+      <ul>
+        <li>Si falta el nombre del archivo o el formato, muestra un aviso que indique qué falta. Conserva los campos.</li>
+        <li>Si ambos datos son válidos, muestra el archivo y el formato en el mensaje y restaura el formulario.</li>
+      </ul>
+      <p><strong>Comprueba el resultado.</strong> Elige A3 y envía sin nombre. El selector debe seguir en A3. Después escribe un nombre y comprueba que los campos se restauran.</p>
+    </section>
+  </main>
+</body>
+</html>

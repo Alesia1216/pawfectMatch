@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01 · Pedidos de imprenta | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 1 &nbsp; / &nbsp; Formularios</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Inicio</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Pedidos de imprenta</h1>
+          <button type="button" class="principal" id="anadir">Nuevo pedido</button>
+        </div>
+        <p class="nota">Abre una ficha para indicar el cliente y el formato de impresión.</p>
+      </section>
+
+      <section id="vista-formulario" aria-labelledby="titulo-formulario" hidden>
+        <p class="etiqueta">Pedidos de imprenta</p>
+        <h1 id="titulo-formulario">Nuevo pedido</h1>
+        <form id="formulario" autocomplete="off">
+          <label for="nombre">Cliente</label>
+          <input type="text" name="nombre" id="nombre">
+          <label for="categoria">Formato</label>
+          <select id="categoria" name="categoria">
+            <option value="">Elige una opción</option>
+            <option value="A4">A4</option>
+            <option value="A3">A3</option>
+            <option value="Cartel">Cartel</option>
+          </select>
+          <div class="acciones">
+            <button type="button" id="cancelar">Cancelar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">01 &nbsp; / &nbsp; Aprendizaje</p>
+      <h2 id="objetivo">Abrir y cerrar un formulario</h2>
+      <p>La imprenta necesita abrir una ficha y descartar el borrador sin recargar la página.</p>
+      <ol>
+        <li>Al pulsar «Nuevo pedido», oculta el inicio y muestra el formulario.</li>
+        <li>Al cancelar, limpia los dos campos y vuelve al inicio. En este ejercicio todavía no se guarda nada.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Escribe «Luna», elige A3, cancela y abre de nuevo. Los dos campos deben estar vacíos.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. En esta práctica solo se abre y se cierra la ficha.</p>
+    </aside>
+  </main>
+</body>
+</html>

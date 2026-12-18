@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro de incidencias</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="area">Soporte técnico</p>
+    <h1>Registro de incidencias</h1>
+    <p>El equipo anota los problemas que llegan en cada turno.</p>
+
+    <form id="formulario">
+      <div class="campo">
+        <label for="asunto">Asunto de la incidencia</label>
+        <input id="asunto" name="asunto" type="text" placeholder="Ej. El monitor no enciende">
+      </div>
+      <div class="campo">
+        <label for="prioridad">Prioridad</label>
+        <select id="prioridad" name="prioridad">
+          <option value="">Elige una opción</option>
+          <option value="Normal">Normal</option>
+          <option value="Urgente">Urgente</option>
+        </select>
+      </div>
+      <button type="submit">Registrar incidencia</button>
+    </form>
+    <p id="mensaje" role="status"></p>
+    <dl>
+      <div>
+        <dt>Incidencias registradas</dt>
+        <dd id="total">0</dd>
+      </div>
+    </dl>
+
+    <section class="instrucciones" aria-labelledby="enunciado">
+      <h2 id="enunciado">Enunciado</h2>
+      <ul>
+        <li>Valida el asunto y la prioridad. Los envíos incompletos deben dejar el total igual.</li>
+        <li>Crea un objeto con id, asunto y prioridad. Asigna un id consecutivo a cada alta válida, empezando en 1.</li>
+        <li>Añade el objeto al array, actualiza el total, muestra el array con console.table() y restaura el formulario. Confirma la última alta en el mensaje.</li>
+      </ul>
+      <p><strong>Comprueba el resultado.</strong> Registra dos incidencias. La consola debe mostrar dos filas con id 1 y 2, y la página debe indicar un total de 2.</p>
+    </section>
+  </main>
+</body>
+</html>

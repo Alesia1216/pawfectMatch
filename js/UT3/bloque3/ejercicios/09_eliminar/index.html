@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>09 · Cola de impresión | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 1 &nbsp; / &nbsp; Eliminación</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Listado</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Cola de impresión</h1>
+        </div>
+        <p id="estado-listado" role="status"></p>
+        <div class="tabla">
+          <table aria-label="Cola de impresión">
+            <thead>
+              <tr>
+                <th scope="col">Documento</th>
+                <th scope="col">Impresora</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <!-- Aquí se insertan las filas desde app.js. -->
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">09 &nbsp; / &nbsp; Aprendizaje</p>
+      <h2 id="objetivo">Eliminar por identificador</h2>
+      <p>La tabla y los botones ya funcionan. Al pulsar «Eliminar» recibes el id del trabajo que hay que retirar.</p>
+      <ol>
+        <li>Busca la posición del objeto con ese id. Si no existe, termina la función.</li>
+        <li>Quita solo ese trabajo del array. Actualiza la tabla y el total, también si se queda a cero.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Elimina el último Informe.pdf y después Cartel.pdf. Debe quedar el informe de la impresora láser y un total de 1.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Al recargar se recuperan los datos iniciales.</p>
+    </aside>
+  </main>
+</body>
+</html>

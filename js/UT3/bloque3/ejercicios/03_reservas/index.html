@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03 · Reservas de salas | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 1 &nbsp; / &nbsp; Formularios</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Inicio</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Reservas de salas</h1>
+          <button type="button" class="principal" id="anadir">Nueva reserva</button>
+        </div>
+        <p id="estado-listado" role="status">Reservas confirmadas · 0</p>
+      </section>
+
+      <section id="vista-formulario" aria-labelledby="titulo-formulario" hidden>
+        <p class="etiqueta">Reservas de salas</p>
+        <h1 id="titulo-formulario">Nueva reserva</h1>
+        <form id="formulario" autocomplete="off">
+          <label for="nombre">Responsable</label>
+          <input type="text" name="nombre" id="nombre">
+          <label for="categoria">Sala</label>
+          <select id="categoria" name="categoria">
+            <option value="">Elige una opción</option>
+            <option value="Norte">Norte</option>
+            <option value="Sur">Sur</option>
+            <option value="Centro">Centro</option>
+          </select>
+          <p id="aviso-formulario" role="alert"></p>
+          <div class="acciones">
+            <button type="submit" class="principal" id="guardar">Guardar</button>
+            <button type="button" id="cancelar">Cancelar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">03 &nbsp; / &nbsp; Cierre de grupo</p>
+      <h2 id="objetivo">Confirmar una reserva</h2>
+      <p>El equipo quiere saber cuántas reservas ha confirmado. La pantalla principal empieza con cero.</p>
+      <ol>
+        <li>Abre la ficha desde el inicio. Exige los dos datos antes de preguntar si se guarda.</li>
+        <li>Si se rechaza la confirmación, conserva el borrador. Si se acepta, guarda la reserva con un id único y actualiza el total al volver al inicio.</li>
+        <li>El botón Cancelar descarta el borrador y vuelve al inicio. La próxima ficha debe estar limpia.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Intenta guardar sin sala. Después rechaza una reserva válida, revisa los campos y acéptala. Cancela otra ficha. Debe quedar una sola reserva.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Al recargar se recuperan los datos iniciales.</p>
+    </aside>
+  </main>
+</body>
+</html>

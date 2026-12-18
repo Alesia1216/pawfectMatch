@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscripciones al taller de fotografía</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.solucion.js" defer></script>
+</head>
+<body>
+  <main>
+    <!-- Cerrar programa oculta este bloque completo. -->
+    <div id="programa">
+      <h1>Taller de fotografía</h1>
+
+      <section id="menu" aria-labelledby="titulo-menu">
+        <h2 id="titulo-menu">Menú de inscripciones</h2>
+        <div class="acciones">
+          <button id="abrir-inscripcion" type="button">Inscribir</button>
+          <button id="abrir-consulta" type="button">Consultar</button>
+          <button id="cerrar-programa" type="button">Cerrar programa</button>
+        </div>
+
+        <details open>
+          <summary>Enunciado y comprobación</summary>
+          <p>Completa solo <code>app.js</code>. Consulta los <code>id</code> de este HTML para seleccionar los elementos. Empieza por el menú y prueba cada paso antes de pasar al siguiente.</p>
+          <ol>
+            <li><strong>Navegación.</strong> Muestra solo el menú al cargar. «Inscribir» y «Consultar» abren su sección y ocultan el menú. Cada sección tiene un botón para volver.</li>
+            <li><strong>Inscribir.</strong> Si el nombre está vacío o solo tiene espacios, o si falta el turno, muestra un aviso y conserva los datos escritos. Si todo es válido, guarda un objeto con <code>id</code>, <code>nombre</code> y <code>turno</code> en un array. Empieza a numerar en 1. Muestra una confirmación y limpia los campos.</li>
+            <li><strong>Consultar.</strong> Cada vez que abras la sección, muestra el total con <code>inscripciones.length</code> y los registros en la consola con <code>console.table(inscripciones)</code>.</li>
+            <li><strong>Cerrar programa.</strong> Oculta todo el panel y deja visible el mensaje de despedida.</li>
+          </ol>
+          <p><strong>Prueba final.</strong> Consulta al empezar y comprueba que el total es 0. Intenta inscribir sin turno, corrige el dato y registra a dos personas. Vuelve al menú y consulta. Debe aparecer 2, con dos registros en la consola. Vuelve al menú y cierra el programa.</p>
+        </details>
+      </section>
+
+      <section id="panel-inscripcion" aria-labelledby="titulo-inscripcion" hidden>
+        <h2 id="titulo-inscripcion">Nueva inscripción</h2>
+        <form id="formulario">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text">
+          </div>
+          <div class="campo">
+            <label for="turno">Turno</label>
+            <select id="turno" name="turno">
+              <option value="">Elige un turno</option>
+              <option value="Mañana">Mañana</option>
+              <option value="Tarde">Tarde</option>
+            </select>
+          </div>
+          <div class="acciones">
+            <button type="submit">Guardar inscripción</button>
+            <button id="volver-inscripcion" type="button">Volver al menú</button>
+          </div>
+        </form>
+        <p id="aviso" role="status"></p>
+      </section>
+
+      <section id="panel-consulta" aria-labelledby="titulo-consulta" hidden>
+        <h2 id="titulo-consulta">Consultar inscripciones</h2>
+        <p>Inscripciones registradas: <strong id="total">0</strong></p>
+        <p>Abre la consola con <kbd>F12</kbd> para ver los nombres y los turnos.</p>
+        <button id="volver-consulta" type="button">Volver al menú</button>
+      </section>
+    </div>
+
+    <p id="despedida" hidden>Gracias por usar el programa. Hasta pronto.</p>
+  </main>
+</body>
+</html>

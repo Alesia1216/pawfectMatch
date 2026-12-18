@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 · Inventario de productos | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 2 &nbsp; / &nbsp; Aplicaciones</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Listado</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Inventario de productos</h1>
+          <button type="button" class="principal" id="anadir">Nuevo producto</button>
+        </div>
+        <div class="busqueda">
+          <label for="buscar">Buscar por nombre</label>
+          <input type="search" id="buscar" autocomplete="off">
+        </div>
+        <p id="mensaje" role="status"></p>
+        <p id="estado-listado" role="status"></p>
+        <div class="tabla">
+          <table aria-label="Inventario de productos">
+            <thead>
+              <tr>
+                <th scope="col">Producto</th>
+                <th scope="col">Familia</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <!-- Aquí se insertan las filas desde app.js. -->
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="vista-formulario" aria-labelledby="titulo-formulario" hidden>
+        <p class="etiqueta">Inventario de productos</p>
+        <h1 id="titulo-formulario">Nuevo producto</h1>
+        <form id="formulario" autocomplete="off">
+          <label for="nombre">Producto</label>
+          <input type="text" name="nombre" id="nombre">
+          <label for="categoria">Familia</label>
+          <select id="categoria" name="categoria">
+            <option value="">Elige una opción</option>
+            <option value="Oficina">Oficina</option>
+            <option value="Electrónica">Electrónica</option>
+            <option value="Embalaje">Embalaje</option>
+          </select>
+          <p id="aviso-formulario" role="alert"></p>
+          <div class="acciones">
+            <button type="submit" class="principal" id="guardar">Guardar</button>
+            <button type="button" id="cancelar">Cancelar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">04 &nbsp; / &nbsp; Integración final</p>
+      <h2 id="objetivo">Integrar todas las operaciones</h2>
+      <p>Una tienda necesita mantener su inventario desde dos vistas. Organiza el código en funciones y decide el orden de trabajo.</p>
+      <ol>
+        <li>Inventario. Tabla con acciones por fila, búsqueda inmediata y parcial por nombre, recuento de visibles y total. Ignora mayúsculas y espacios de los extremos. Distingue inventario vacío de búsqueda sin resultados.</li>
+        <li>Ficha. Alta y edición comparten formulario. Identifica el modo, valida ambos campos y permite cancelar sin guardar. Cada producto mantiene su propio id aunque se repita el nombre.</li>
+        <li>Confirmaciones. Pide permiso para guardar y eliminar. Al rechazar, conserva el estado y los datos. Tras aceptar, vuelve al inventario e informa de la operación.</li>
+        <li>Actualización. Conserva la búsqueda al volver. Las filas y el resumen deben reflejar los cambios, sin duplicados. Un alta nueva debe abrirse limpia.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Busca «caja». Renombra la de embalaje a «Sobre» (1 de 5). Añade «Caja azul» (2 de 6). Rechaza un borrado y luego acéptalo (1 de 5). Limpia el filtro y revisa las cinco filas.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Al recargar se recuperan los datos iniciales.</p>
+    </aside>
+  </main>
+</body>
+</html>

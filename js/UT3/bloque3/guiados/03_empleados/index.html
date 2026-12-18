@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03 · Directorio de empleados | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 2 &nbsp; / &nbsp; Aplicaciones</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Listado</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Directorio de empleados</h1>
+          <button type="button" class="principal" id="anadir">Nuevo empleado</button>
+        </div>
+        <p id="estado-listado" role="status"></p>
+        <div class="tabla">
+          <table aria-label="Directorio de empleados">
+            <thead>
+              <tr>
+                <th scope="col">Nombre</th>
+                <th scope="col">Departamento</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <!-- Aquí se insertan las filas desde app.js. -->
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="vista-formulario" aria-labelledby="titulo-formulario" hidden>
+        <p class="etiqueta">Directorio de empleados</p>
+        <h1 id="titulo-formulario">Nuevo empleado</h1>
+        <form id="formulario" autocomplete="off">
+          <label for="nombre">Nombre</label>
+          <input type="text" name="nombre" id="nombre">
+          <label for="categoria">Departamento</label>
+          <select id="categoria" name="categoria">
+            <option value="">Elige una opción</option>
+            <option value="Compras">Compras</option>
+            <option value="Ventas">Ventas</option>
+            <option value="Soporte">Soporte</option>
+          </select>
+          <p id="aviso-formulario" role="alert"></p>
+          <div class="acciones">
+            <button type="submit" class="principal" id="guardar">Guardar</button>
+            <button type="button" id="cancelar">Cancelar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">03 &nbsp; / &nbsp; Guía por objetivos</p>
+      <h2 id="objetivo">Gestionar el ciclo de una ficha</h2>
+      <p>El departamento de personal necesita mantener su directorio. Decide qué funciones utilizarás y cómo repartirás el trabajo.</p>
+      <ol>
+        <li>Muestra el directorio, el total y un aviso cuando esté vacío. Incluye «Editar» y «Eliminar» en cada fila.</li>
+        <li>Abre la misma ficha para crear o editar. El título, los campos y el botón deben indicar qué operación se va a realizar.</li>
+        <li>Exige ambos datos y confirma el guardado. Crea un id nuevo al añadir y conserva el original al editar. Si se rechaza la confirmación, conserva la ficha abierta.</li>
+        <li>Cancelar debe descartar el borrador. Confirma también cada baja y actualiza el listado tras cualquier cambio.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Cambia el departamento de la segunda Ana Gil. Cancela otra edición y da de alta a una persona. Debe haber cuatro fichas. Borra luego la primera Ana y comprueba cuál queda.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Al recargar se recuperan los datos iniciales.</p>
+    </aside>
+  </main>
+</body>
+</html>

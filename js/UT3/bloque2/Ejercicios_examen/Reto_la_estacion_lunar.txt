@@ -1,0 +1,71 @@
+RETO LA ESTACIÓN LUNAR
+
+La estación se ha quedado sin energía. Para encender la baliza de
+rescate, el jugador tiene que resolver dos enigmas y recuperar dos piezas.
+
+Crea una carpeta con index.html, styles.css y app.js. Tú escribes los
+tres archivos. Basta con que el panel se lea bien, los botones se
+distingan y los avisos sean fáciles de encontrar.
+
+1. Menú principal
+
+Al cargar, muestra un panel con el título del juego y tres botones:
+«Explorar», «Cuaderno» y «Salir de la estación».
+
+«Explorar» y «Cuaderno» abren su propia sección y ocultan el menú. Las
+dos secciones tienen un botón «Volver al menú». Volver no borra el
+progreso. Elige por tu cuenta los id y las clases que necesites.
+
+2. Explorar
+
+Usa un único formulario con un selector y un botón «Comprobar».
+La primera opción del selector dice «Elige una respuesta» y tiene el
+valor vacío. Las demás opciones son «Sol», «Luna» y «Tierra».
+
+- Primer enigma. «¿Qué astro proporciona energía a los paneles?».
+  Respuesta correcta: Sol. Pieza que recuperas: batería.
+- Segundo enigma. «¿En qué astro está construida la estación?».
+  Respuesta correcta: Luna. Pieza que recuperas: antena.
+
+Si no hay respuesta, pide al jugador que elija una. Si se equivoca,
+muestra «Prueba otra vez» y conserva el enigma. En ambos casos, el
+cuaderno debe seguir igual.
+
+Si acierta, guarda un objeto con id y pieza en un array que puedes
+llamar hallazgos. El primer id es 1 y el segundo es 2. Limpia el
+formulario y muestra el siguiente enigma. Tras el segundo acierto,
+oculta el formulario y muestra «Baliza encendida. Rescate en camino».
+El botón «Volver al menú» debe seguir visible.
+
+3. Cuaderno
+
+Al abrirlo, muestra «Piezas recuperadas: 0 de 2» o el total que toque.
+Usa hallazgos.length para obtener el número. Muestra los objetos del
+array en la consola con console.table(hallazgos).
+
+4. Salir de la estación
+
+Oculta el panel del juego completo. Deja visible solo el mensaje
+«Fin de la misión. Gracias por jugar». La pestaña sigue abierta.
+
+Pistas
+
+- Puedes dejar los dos enunciados escritos en el HTML y alternar su
+  visibilidad con hidden. También puedes usar un único párrafo y
+  cambiar su texto.
+- Con 0 piezas estás en el primer enigma. Con 1 estás en el segundo.
+  Con 2 ya has terminado. Usa esa cuenta para conservar el progreso
+  al volver al menú y entrar otra vez en Explorar.
+- Escucha submit en el formulario y evita el envío habitual con
+  preventDefault(). Los botones que solo navegan son de tipo button.
+
+Antes de terminar
+
+- Abre el cuaderno al empezar. Debe indicar 0 de 2.
+- Prueba enviar sin respuesta y luego con una respuesta incorrecta.
+  El enigma y el total deben seguir igual.
+- Resuelve el primer enigma, vuelve al menú y consulta el cuaderno.
+  Debe indicar 1 de 2. Al volver a Explorar, aparece el segundo enigma.
+- Resuelve el segundo, vuelve al menú y entra de nuevo en Explorar.
+  Debes ver el mensaje de rescate y el cuaderno debe seguir en 2 de 2.
+- Sal de la estación y comprueba que solo se ve la despedida.

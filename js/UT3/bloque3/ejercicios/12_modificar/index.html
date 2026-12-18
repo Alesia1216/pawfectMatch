@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12 · Programación de cine | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 1 &nbsp; / &nbsp; Edición</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Listado</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Programación de cine</h1>
+        </div>
+        <div class="tabla">
+          <table aria-label="Programación de cine">
+            <thead>
+              <tr>
+                <th scope="col">Película</th>
+                <th scope="col">Sala</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <!-- Aquí se insertan las filas desde app.js. -->
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="vista-formulario" aria-labelledby="titulo-formulario" hidden>
+        <p class="etiqueta">Programación de cine</p>
+        <h1 id="titulo-formulario">Editar película</h1>
+        <form id="formulario" autocomplete="off">
+          <label for="nombre">Película</label>
+          <input type="text" name="nombre" id="nombre">
+          <label for="categoria">Sala</label>
+          <select id="categoria" name="categoria">
+            <option value="">Elige una opción</option>
+            <option value="Sala 1">Sala 1</option>
+            <option value="Sala 2">Sala 2</option>
+            <option value="Sala 3">Sala 3</option>
+          </select>
+          <p id="aviso-formulario" role="alert"></p>
+          <div class="acciones">
+            <button type="submit" class="principal" id="guardar">Guardar cambios</button>
+            <button type="button" id="cancelar">Cancelar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">12 &nbsp; / &nbsp; Aprendizaje</p>
+      <h2 id="objetivo">Guardar cambios sin duplicar</h2>
+      <p>Editar ya abre la ficha correcta. El formulario comprueba los datos y espera que modifiques el registro original.</p>
+      <ol>
+        <li>Busca en el array el objeto que corresponde al id en edición.</li>
+        <li>Cambia su nombre y su sala sin crear otro objeto ni modificar el id. Actualiza la tabla y vuelve al listado.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Cambia la última película a «Órbita» en la sala 2. Deben quedar tres filas y la primera película debe seguir llamándose «El viaje».</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Al recargar se recuperan los datos iniciales.</p>
+    </aside>
+  </main>
+</body>
+</html>

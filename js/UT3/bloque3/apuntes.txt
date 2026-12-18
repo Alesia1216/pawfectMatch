@@ -1,0 +1,161 @@
+He comparado los dos apuntes con tu examen. Ya usas hidden, classList.add/remove, addEventListener (click y submit), preventDefault, value, trim, return, objetos, push, length y console.table.
+
+Lo nuevo es casi todo del bloque 3, y se resume en una idea: el array guarda los datos; cuando cambia, vuelves a dibujar la pantalla. Los ejemplos siguen tu ejercicio 04.
+
+1. Crear filas: createElement, append, for...of
+
+En el HTML, dentro de la sección consulta:
+
+html
+<input id="buscar" type="search" placeholder="Buscar equipo">
+<table>
+  <tbody id="cuerpo"></tbody>
+</table>
+<p id="resumen"></p>
+
+En app.js:
+
+js
+const cuerpo = document.querySelector("#cuerpo");
+const buscador = document.querySelector("#buscar");
+const resumen = document.querySelector("#resumen");
+let idEnEdicion = null; // null = estás creando uno nuevo
+
+function crearBoton(texto, accion) {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.textContent = texto;
+    boton.addEventListener("click", accion);
+    return boton;
+}
+
+function crearFila(parte) {
+    const fila = document.createElement("tr");
+
+    for (const dato of [parte.equipo, parte.tipo, parte.horas]) {
+        const celda = document.createElement("td");
+        celda.textContent = dato;
+        fila.append(celda);
+    }
+
+    fila.append(
+        crearBoton("Editar", () => editar(parte.id)),
+        crearBoton("Borrar", () => borrar(parte.id))
+    );
+    // En una tabla, cada botón debe ir dentro de un td
+    for (const boton of fila.querySelectorAll("button")) {
+        const celda = document.createElement("td");
+        celda.append(boton);
+        fila.append(celda);
+    }
+    return fila;
+}
+
+() => borrar(parte.id) espera al clic. Si pasas borrar(parte.id) a secas, se ejecuta al crear la fila.
+
+2. Buscar y redibujar: filter, includes, evento input
+js
+function actualizarListado() {
+    const texto = buscador.value.trim().toLowerCase();
+    const visibles = arrayPartes.filter(p => p.equipo.toLowerCase().includes(texto));
+
+    cuerpo.textContent = ""; // vaciar UNA vez, fuera del bucle
+    for (const parte of visibles) {
+        cuerpo.append(crearFila(parte));
+    }
+
+    resumen.textContent = "Mostrando " + visibles.length + " de " + arrayPartes.length;
+    partesRegistrados.textContent = arrayPartes.length;
+}
+
+buscador.addEventListener("input", actualizarListado);
+
+filter devuelve otro array, así que no pierdes datos al buscar.
+
+3. Borrar: findIndex, confirm, splice
+js
+function borrar(id) {
+    const posicion = arrayPartes.findIndex(p => p.id === id);
+    if (posicion === -1) return;
+    if (!window.confirm("¿Borrar este parte?")) return;
+
+    // devolver las horas al turno
+    horasDisponibles.textContent =
+        Number(horasDisponibles.textContent) + arrayPartes[posicion].horas;
+
+    arrayPartes.splice(posicion, 1); // quita 1 elemento
+    if (idEnEdicion === id) {
+        idEnEdicion = null;
+        formulario.reset();
+    }
+    actualizarListado();
+}
+
+Number() convierte el texto en número; sin él, + pegaría los textos.
+
+4. Editar: find, reset
+js
+function editar(id) {
+    const parte = arrayPartes.find(p => p.id === id);
+    if (!parte) return;
+
+    idEnEdicion = id;
+    campoEquipo.value = parte.equipo;
+    campoTipo.value = parte.tipo;
+    seccionConsulta.hidden = true;
+    seccionRegistro.hidden = false;
+}
+
+Esta función sustituye a tu verificarCampos (cambia también su addEventListener):
+
+js
+function guardar(evento) {
+    evento.preventDefault();
+    const equipo = campoEquipo.value.trim();
+    const tipo = campoTipo.value;
+
+    if (equipo === "" || tipo === "") { // || significa "o"
+        zonaMensajeForm.textContent = "Indica el equipo y el tipo";
+        return;
+    }
+
+    let horas = 1;
+    if (tipo === "Intervención presencial") horas = 2;
+
+    const original = arrayPartes.find(p => p.id === idEnEdicion);
+    let libres = Number(horasDisponibles.textContent);
+    if (original) libres = libres + original.horas;
+
+    if (horas > libres) {
+        zonaMensajeForm.textContent = "No hay horas suficientes para este trabajo";
+        return;
+    }
+
+    if (original) {
+        original.equipo = equipo;
+        original.tipo = tipo;
+        original.horas = horas;
+    } else {
+        arrayPartes.push({ id: contadorIds, equipo, tipo, horas });
+        contadorIds++;
+    }
+
+    horasDisponibles.textContent = libres - horas;
+    zonaMensajeForm.textContent = "Parte guardado";
+    idEnEdicion = null;
+    formulario.reset(); // vacía los campos
+    actualizarListado();
+}
+
+formulario.addEventListener("submit", guardar);
+
+En el clic de volverRegistro añade idEnEdicion = null; formulario.reset(); para cancelar bien una edición.
+
+5. Otras cosas que no usas
+classList.toggle("activo") pone la clase si falta y la quita si está.
+evento.currentTarget te dice qué botón se pulsó cuando varios comparten función.
+campo.focus() lleva el cursor a un campo, y window.alert("texto") muestra un aviso.
+Fallos que he visto en tu examen
+02: cambias la clase, pero falta cambiar el texto a "Modo lectura" o "Modo proyección".
+03: falta trim(), y al limpiar pones " " (un espacio), así que el siguiente envío acepta un nombre vacío. Usa formulario.reset().
+04: guardas horas: 5 en todos los partes; debe ser horasAGastarPorParte.

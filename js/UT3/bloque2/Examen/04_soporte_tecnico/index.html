@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parte de trabajo de soporte técnico</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <div id="programa">
+      <h1>Parte de trabajo de soporte técnico</h1>
+
+      <section id="menu" aria-label="Menú del parte de trabajo">
+        <div class="acciones">
+          <button id="abrir-registro" type="button">Registrar trabajo</button>
+          <button id="abrir-consulta" type="button">Consultar turno</button>
+          <button id="cerrar-turno" type="button">Cerrar turno</button>
+        </div>
+      </section>
+
+      <section id="registro" hidden>
+        <h2>Registrar trabajo</h2>
+        <form id="formulario">
+          <div class="campo">
+            <label for="equipo">Nombre del equipo</label>
+            <input id="equipo" name="equipo" type="text">
+          </div>
+          <div class="campo">
+            <label for="tipo">Tipo de trabajo</label>
+            <select id="tipo" name="tipo">
+              <option value="">Elige un tipo</option>
+              <option value="Revisión remota">Revisión remota (1 hora)</option>
+              <option value="Intervención presencial">Intervención presencial (2 horas)</option>
+            </select>
+          </div>
+          <div class="acciones">
+            <button type="submit">Guardar trabajo</button>
+            <button id="volver-registro" type="button">Volver al menú</button>
+          </div>
+        </form>
+        <p id="mensaje" role="status"></p>
+      </section>
+
+      <section id="consulta" hidden>
+        <h2>Consultar turno</h2>
+        <dl>
+          <div><dt>Horas disponibles</dt><dd id="horas-disponibles">5</dd></div>
+          <div><dt>Trabajos registrados</dt><dd id="total">0</dd></div>
+        </dl>
+        <p>Abre la consola con <kbd>F12</kbd> para consultar los registros.</p>
+        <button id="volver-consulta" type="button">Volver al menú</button>
+      </section>
+    </div>
+
+    <p id="despedida" hidden>Turno cerrado. Gracias por registrar los trabajos.</p>
+  </main>
+</body>
+</html>

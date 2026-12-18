@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14 · Buscador de rutas | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 1 &nbsp; / &nbsp; Búsqueda</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Listado</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Buscador de rutas</h1>
+        </div>
+        <div class="busqueda">
+          <label for="buscar">Buscar por nombre</label>
+          <input type="search" id="buscar" autocomplete="off">
+        </div>
+        <div class="tabla">
+          <table aria-label="Buscador de rutas">
+            <thead>
+              <tr>
+                <th scope="col">Ruta</th>
+                <th scope="col">Zona</th>
+              </tr>
+            </thead>
+            <!-- Aquí se insertan las filas desde app.js. -->
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">14 &nbsp; / &nbsp; Aprendizaje</p>
+      <h2 id="objetivo">Buscar mientras se escribe</h2>
+      <p>El listado completo ya se ve. El buscador debe responder con cada cambio de texto.</p>
+      <ol>
+        <li>Escucha los cambios del buscador. Quita los espacios de los extremos y compara sin distinguir mayúsculas.</li>
+        <li>Busca coincidencias parciales en el nombre. Dibuja los resultados sin modificar el array original.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Escribe «  FARO  » y comprueba que quedan dos rutas. Busca «Norte» y comprueba que no se filtra por zona. Borra la búsqueda para ver las cuatro.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Al recargar se recuperan los datos iniciales.</p>
+    </aside>
+  </main>
+</body>
+</html>

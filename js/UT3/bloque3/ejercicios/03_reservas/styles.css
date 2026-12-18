@@ -1,0 +1,65 @@
+/* Los colores distinguen cada grupo de ejercicios. */
+:root {
+  --tinta: #192d40;
+  --gris: #506074;
+  --linea: #d8e0e7;
+  --acento: #146154;
+  --suave: #e6f5f0;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  color: var(--tinta);
+  background: #f2f5f8;
+  font: 1rem/1.5 "Segoe UI", Arial, sans-serif;
+}
+header { background: #172f43; color: white; }
+.cabecera, main { width: min(1180px, 94%); margin: auto; }
+.cabecera, .fila, .acciones { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.cabecera, .fila { justify-content: space-between; }
+.cabecera { padding: .95rem 0; font-size: .9rem; }
+.cabecera span { color: #d2e3ed; }
+main { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(310px, 1fr); gap: 1.6rem; padding: 2rem 0; align-items: start; }
+section, aside { background: white; border: 1px solid var(--linea); border-radius: 12px; padding: clamp(1.15rem, 2.4vw, 2rem); }
+section { border-top: 5px solid var(--acento); }
+aside { font-size: .97rem; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { line-height: 1.2; letter-spacing: -.025em; }
+h1 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+h2 { font-size: 1.37rem; margin-bottom: .85rem; }
+h3 { font-size: 1rem; margin-bottom: .35rem; }
+.etiqueta { color: var(--acento); letter-spacing: .075em; font-weight: 700; font-size: .78rem; text-transform: uppercase; margin-bottom: .65rem; }
+ol { padding-left: 1.35rem; margin: 1rem 0 1.25rem; }
+li { padding-left: .25rem; margin-bottom: .6rem; }
+li::marker { color: var(--acento); font-weight: 700; }
+.prueba { background: var(--suave); padding: 1rem; border-radius: 8px; }
+.prueba h3, [role="status"] { color: var(--acento); }
+.nota { font-size: .9rem; color: var(--gris); margin-top: 1rem; }
+[role="status"]:not(:empty), [role="alert"]:not(:empty) { font-weight: 600; margin-top: 1rem; }
+[role="alert"] { color: #a42a25; }
+
+/* Las etiquetas y las acciones ya están preparadas en el HTML. */
+form, .busqueda, .acciones, .tabla, ul { margin-top: 1.35rem; }
+label { display: block; font-size: .94rem; font-weight: 600; margin: 1rem 0 .4rem; }
+button, input, select { font: inherit; border-radius: 7px; padding: .61rem .9rem; }
+button { cursor: pointer; color: var(--acento); border: 1px solid var(--acento); background: white; font-weight: 600; }
+button:hover { background: var(--suave); }
+button.principal { color: white; background: var(--acento); }
+button.principal:hover { filter: brightness(.9); }
+input, select { width: 100%; color: var(--tinta); border: 1px solid #8a9ba8; background: #fff; }
+:focus-visible { outline: 3px solid #c67010; outline-offset: 3px; }
+
+/* Estas reglas se aplican también a las filas y botones que añada JavaScript. */
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td, ul li { padding: .75rem .65rem; border-bottom: 1px solid var(--linea); }
+th { background: var(--suave); font-size: .9rem; }
+td { overflow-wrap: anywhere; min-width: 6rem; }
+td button { font-size: .88rem; padding: .34rem .65rem; margin: .15rem .4rem .15rem 0; }
+td:has(button) { width: 12rem; }
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 1rem 0; gap: 1rem; }
+  .cabecera { gap: .25rem; }
+}

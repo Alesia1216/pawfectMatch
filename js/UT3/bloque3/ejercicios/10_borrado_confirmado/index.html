@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10 · Envíos pendientes | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 1 &nbsp; / &nbsp; Eliminación</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Listado</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Envíos pendientes</h1>
+        </div>
+        <p id="estado-listado" role="status"></p>
+        <div class="tabla">
+          <table aria-label="Envíos pendientes">
+            <thead>
+              <tr>
+                <th scope="col">Destino</th>
+                <th scope="col">Servicio</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <!-- Aquí se insertan las filas desde app.js. -->
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">10 &nbsp; / &nbsp; Cierre de grupo</p>
+      <h2 id="objetivo">Cancelar un envío</h2>
+      <p>Cada envío debe poder retirarse de la lista, pero solo si el usuario lo confirma.</p>
+      <ol>
+        <li>Añade un botón «Eliminar» en cada fila y pide confirmación indicando el destino y el servicio.</li>
+        <li>Si acepta, retira solo ese envío y actualiza las filas y el total. Si rechaza, conserva todo.</li>
+        <li>Cuando se retire el último envío, muestra «No quedan envíos pendientes».</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Rechaza el borrado de Lugo con recogida y luego acéptalo. Lugo urgente debe seguir ahí. Elimina el resto y comprueba el mensaje y el total.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Al recargar se recuperan los datos iniciales.</p>
+    </aside>
+  </main>
+</body>
+</html>

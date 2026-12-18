@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>06 · Panel de salidas | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 1 &nbsp; / &nbsp; Listados</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Listado</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Panel de salidas</h1>
+        </div>
+        <div class="acciones">
+          <button type="button" class="principal" id="actualizar">Actualizar</button>
+          <button type="button" id="vaciar">Sin salidas</button>
+        </div>
+        <p id="estado-listado" role="status"></p>
+        <div class="tabla">
+          <table aria-label="Panel de salidas">
+            <thead>
+              <tr>
+                <th scope="col">Destino</th>
+                <th scope="col">Andén</th>
+              </tr>
+            </thead>
+            <!-- Aquí se insertan las filas desde app.js. -->
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">06 &nbsp; / &nbsp; Aprendizaje</p>
+      <h2 id="objetivo">Actualizar sin duplicar</h2>
+      <p>Los botones simulan la llegada de nuevos datos. Ya se crean las filas, pero al actualizar se acumulan.</p>
+      <ol>
+        <li>Limpia las filas anteriores antes de dibujar las nuevas. Conserva la cabecera.</li>
+        <li>Muestra «No hay salidas previstas» cuando recibas una lista vacía. Quita el aviso al recuperar los datos.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Pulsa «Actualizar» tres veces. Deben seguir siendo tres filas. Pulsa «Sin salidas» y después «Actualizar» para recuperar las tres.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Guarda los cambios y recarga para probar.</p>
+    </aside>
+  </main>
+</body>
+</html>

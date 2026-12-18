@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02 · Turnos de atención | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 1 &nbsp; / &nbsp; Formularios</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+
+      <section id="vista-formulario" aria-labelledby="titulo-formulario">
+        <p class="etiqueta">Recepción</p>
+        <h1 id="titulo-formulario">Turnos de atención</h1>
+        <form id="formulario" autocomplete="off">
+          <label for="nombre">Nombre</label>
+          <input type="text" name="nombre" id="nombre">
+          <label for="categoria">Servicio</label>
+          <select id="categoria" name="categoria">
+            <option value="">Elige una opción</option>
+            <option value="Recogida">Recogida</option>
+            <option value="Entrega">Entrega</option>
+            <option value="Consulta">Consulta</option>
+          </select>
+          <p id="aviso-formulario" role="alert"></p>
+          <div class="acciones">
+            <button type="submit" class="principal" id="guardar">Guardar turno</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">02 &nbsp; / &nbsp; Aprendizaje</p>
+      <h2 id="objetivo">Validar y guardar en memoria</h2>
+      <p>El formulario ya está visible. Cada envío válido debe crear un turno en el array.</p>
+      <ol>
+        <li>Evita la recarga al enviar. Lee el nombre sin espacios en los extremos y el servicio.</li>
+        <li>Si falta un dato, muestra un aviso y conserva lo escrito.</li>
+        <li>Guarda un objeto con id, nombre y categoria. Avanza el id, limpia el formulario y muestra el array en la consola.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Envía solo espacios y corrige el nombre. Añade otro turno. En la consola (F12) debes ver dos registros con id 1 y 2.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Al recargar se recuperan los datos iniciales.</p>
+    </aside>
+  </main>
+</body>
+</html>

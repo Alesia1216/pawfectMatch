@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta de disponibilidad</title>
+  <link rel="stylesheet" href="styles.css">
+  <!--<script src="app.js" defer></script>-->
+</head>
+<body>
+  <main>
+    <p class="area">Biblioteca</p>
+    <h1>Consulta de disponibilidad</h1>
+    <p>La biblioteca recibe consultas sobre libros de su catálogo.</p>
+
+    <form id="formulario">
+      <div class="campo">
+        <label for="titulo">Título del libro</label>
+        <input id="titulo" name="titulo" type="text" placeholder="Ej. El camino">
+      </div>
+      <button type="submit">Consultar</button>
+    </form>
+    <p id="mensaje" role="status"></p>
+
+    <section class="instrucciones" aria-labelledby="enunciado">
+      <h2 id="enunciado">Enunciado</h2>
+      <ul>
+        <li>Al enviar, lee el título y quita los espacios de los extremos.</li>
+        <li>Si queda vacío, muestra «Escribe el título del libro».</li>
+        <li>Si hay texto, muestra «Consulta recibida para: [título]». Deja el título en el campo.</li>
+      </ul>
+      <p><strong>Comprueba el resultado.</strong> Envía con Enter desde el campo y comprueba que sigues en la misma página.</p>
+    </section>
+  </main>
+
+  <script>
+    // Consulta de disponibilidad
+    // Escucha submit en el formulario. Lee value dentro de la función que atiende el envío.
+
+    // 1. Selecciona los elementos que necesitas.
+    const formulario = document.querySelector("#formulario");
+    const campoTitulo = document.querySelector("#titulo");
+    const mensaje = document.querySelector("#mensaje");
+
+    // 2. Escribe qué ocurre al enviar el formulario.
+    function procesarConsulta(evento) {
+      // Cancela el envío habitual para que la página no se recargue.
+      evento.preventDefault();
+
+      // value se lee aquí dentro: así obtenemos lo que hay escrito en el momento del envío.
+      // trim() quita los espacios de los extremos.
+      const titulo = campoTitulo.value.trim();
+
+      if (titulo === "") {
+        mensaje.textContent = "Escribe el título del libro";
+        return;
+      }
+
+      // El título se queda en el campo: no llamamos a reset().
+      mensaje.textContent = "Consulta recibida para: " + titulo;
+    }
+
+    // 3. Conecta los eventos que pide el enunciado.
+    formulario.addEventListener("submit", procesarConsulta);
+  </script>
+</body>
+</html>

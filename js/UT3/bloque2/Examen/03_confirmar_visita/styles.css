@@ -1,0 +1,35 @@
+body {
+  margin: 0;
+  padding: clamp(1rem, 5vw, 3rem);
+  background: #edf2f5;
+  color: #172936;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 39rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #c8d3db;
+  border-radius: .6rem;
+  background: #fff;
+}
+
+h1, h2 { margin-top: 0; line-height: 1.15; }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.campo { margin-block: 0 1rem; }
+label { display: block; font-weight: 600; }
+
+input, select, button {
+  padding: .5rem .7rem;
+  border: 1px solid #556f82;
+  border-radius: .35rem;
+  color: #172936;
+  background: #fff;
+  font: inherit;
+}
+
+input, select { box-sizing: border-box; max-width: 100%; }
+button { cursor: pointer; }
+button[type="submit"] { background: #194b66; color: #fff; }
+#mensaje { min-height: 1.5em; }

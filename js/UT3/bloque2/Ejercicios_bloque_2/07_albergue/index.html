@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recepción de reservas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="area">Albergue</p>
+    <h1>Recepción de reservas</h1>
+    <p>Recepción necesita distinguir una reserva confirmada de una solicitud incompleta.</p>
+
+    <form id="formulario">
+      <div class="campo">
+        <label for="huesped">Nombre del huésped</label>
+        <input id="huesped" name="huesped" type="text" placeholder="Ej. Mario Ruiz">
+      </div>
+      <div class="campo">
+        <label for="habitacion">Habitación</label>
+        <select id="habitacion" name="habitacion">
+          <option value="">Elige una opción</option>
+          <option value="Individual">Individual</option>
+          <option value="Compartida">Compartida</option>
+        </select>
+      </div>
+      <button type="submit">Registrar reserva</button>
+      <button id="limpiar" type="button">Limpiar campos</button>
+    </form>
+    <p id="mensaje" role="status"></p>
+    <dl>
+      <div>
+        <dt>Reservas registradas</dt>
+        <dd id="total">0</dd>
+      </div>
+    </dl>
+
+    <section class="instrucciones" aria-labelledby="enunciado">
+      <h2 id="enunciado">Enunciado</h2>
+      <ul>
+        <li>Valida el nombre y la habitación. Si falta alguno, muestra un aviso con la clase .aviso-error. Conserva los campos y deja el total igual.</li>
+        <li>En cada alta válida guarda un objeto con id, huesped y habitacion. Empieza en 1, actualiza el total y muestra el id en un mensaje con .aviso-exito. Restaura los campos y muestra el array en la consola.</li>
+        <li>Antes de aplicar una clase de aviso, quita la anterior. Al limpiar los campos, borra el mensaje y quita ambas clases sin borrar reservas.</li>
+      </ul>
+      <p><strong>Comprueba el resultado.</strong> Provoca un error, registra una reserva válida, vuelve a provocar otro error y pulsa Limpiar campos. Revisa el color y el total tras cada paso.</p>
+    </section>
+  </main>
+</body>
+</html>

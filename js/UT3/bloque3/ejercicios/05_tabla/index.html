@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05 · Catálogo de discos | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 1 &nbsp; / &nbsp; Listados</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Listado</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Catálogo de discos</h1>
+        </div>
+        <div class="tabla">
+          <table aria-label="Catálogo de discos">
+            <thead>
+              <tr>
+                <th scope="col">Disco</th>
+                <th scope="col">Sección</th>
+              </tr>
+            </thead>
+            <!-- Aquí se insertan las filas desde app.js. -->
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">05 &nbsp; / &nbsp; Aprendizaje</p>
+      <h2 id="objetivo">Crear filas y celdas</h2>
+      <p>La tienda ha preparado la cabecera de la tabla. Faltan las filas del catálogo.</p>
+      <ol>
+        <li>Recorre los objetos del array. Crea una fila con dos celdas por disco.</li>
+        <li>Coloca el nombre en la primera celda y la categoría en la segunda. Inserta cada fila en el cuerpo de la tabla.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Comprueba que «Abbey Road» aparece junto a «Rock». Cambia su categoría en el array y recarga para comprobar que la fila cambia.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Guarda los cambios y recarga para probar.</p>
+    </aside>
+  </main>
+</body>
+</html>

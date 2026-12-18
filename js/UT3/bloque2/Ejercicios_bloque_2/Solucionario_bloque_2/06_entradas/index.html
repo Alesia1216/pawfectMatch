@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control de acreditaciones</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="area">Festival de cine</p>
+    <h1>Control de acreditaciones</h1>
+    <p>En la entrada se expiden acreditaciones para la prensa y las personas invitadas.</p>
+
+    <form id="formulario">
+      <div class="campo">
+        <label for="persona">Nombre de la persona</label>
+        <input id="persona" name="persona" type="text" placeholder="Ej. Sara Díaz">
+      </div>
+      <div class="campo">
+        <label for="tipo">Tipo de acreditación</label>
+        <select id="tipo" name="tipo">
+          <option value="">Elige una opción</option>
+          <option value="Prensa">Prensa</option>
+          <option value="Invitación">Invitación</option>
+        </select>
+      </div>
+      <button type="submit">Expedir acreditación</button>
+      <button id="limpiar" type="button">Limpiar campos</button>
+    </form>
+    <p id="mensaje" role="status"></p>
+    <dl>
+      <div>
+        <dt>Acreditaciones expedidas</dt>
+        <dd id="total">0</dd>
+      </div>
+      <div>
+        <dt>Último código</dt>
+        <dd id="ultima">—</dd>
+      </div>
+    </dl>
+
+    <section class="instrucciones" aria-labelledby="enunciado">
+      <h2 id="enunciado">Enunciado</h2>
+      <ul>
+        <li>Valida los dos campos y guarda cada alta válida como un objeto con id, persona y tipo. Los códigos empiezan en 100.</li>
+        <li>Después de cada alta, actualiza el total y el último código, muestra una confirmación, vuelca el array con console.table() y restaura los campos.</li>
+        <li>«Limpiar campos» restaura los campos y borra el mensaje. El total y el último código se conservan.</li>
+      </ul>
+      <p><strong>Comprueba el resultado.</strong> Expide dos acreditaciones, pulsa Limpiar campos y comprueba que el último código sigue en 101 y el total sigue en 2.</p>
+    </section>
+  </main>
+</body>
+</html>

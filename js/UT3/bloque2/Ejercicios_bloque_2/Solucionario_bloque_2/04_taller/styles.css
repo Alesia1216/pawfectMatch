@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f3f5f7;
+  color: #202a35;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 46rem;
+  margin: 2rem auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: white;
+  border-top: 5px solid #7c3d20;
+}
+
+h1 { margin: .15rem 0 .4rem; line-height: 1.15; }
+h2 { font-size: 1.1rem; }
+.area { margin: 0; color: #7c3d20; font-weight: 700; }
+form { margin-block: 1.5rem 1rem; }
+.campo { margin-block: .9rem; }
+label { display: block; font-weight: 600; }
+
+input, select, button {
+  font: inherit;
+  padding: .45rem .65rem;
+  border: 1px solid #6b7785;
+  border-radius: .3rem;
+}
+
+input, select { width: min(100%, 28rem); background: white; }
+button { margin: .25rem .25rem .25rem 0; cursor: pointer; }
+button[type="submit"] { background: #7c3d20; color: white; border-color: #7c3d20; }
+#mensaje { min-height: 1.5em; margin-block: .75rem; }
+dl { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+dt { color: #455160; }
+dd { margin: 0; font-size: 1.35rem; font-weight: 700; }
+.instrucciones { border-top: 1px solid #d5dce3; margin-top: 1.5rem; }
+li + li { margin-top: .35rem; }

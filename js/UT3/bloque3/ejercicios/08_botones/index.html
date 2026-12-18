@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>08 · Directorio de extensiones | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 1 &nbsp; / &nbsp; Eliminación</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Listado</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Directorio de extensiones</h1>
+        </div>
+        <div class="tabla">
+          <table aria-label="Directorio de extensiones">
+            <thead>
+              <tr>
+                <th scope="col">Persona</th>
+                <th scope="col">Extensión</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <!-- Aquí se insertan las filas desde app.js. -->
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">08 &nbsp; / &nbsp; Aprendizaje</p>
+      <h2 id="objetivo">Identificar cada fila</h2>
+      <p>Dos personas se llaman igual. El botón de cada fila debe mostrar la extensión que le corresponde.</p>
+      <ol>
+        <li>Crea un botón «Ver extensión» dentro de cada fila, en la celda de acciones.</li>
+        <li>Al pulsarlo, muestra un aviso con el nombre y la extensión de esa fila. El aviso debe aparecer solo al pulsar.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Pulsa los dos botones de Irene Gil. El primero debe mostrar 213 y el último 318.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Al recargar se recuperan los datos iniciales.</p>
+    </aside>
+  </main>
+</body>
+</html>

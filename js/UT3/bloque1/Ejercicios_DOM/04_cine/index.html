@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sesiones de cine</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Sesiones de cine</h1>
+    <p>«Sesión de tarde» y «Sesión nocturna» muestran sus horarios, actualizan el mensaje y resaltan el botón elegido. «Quitar selección» oculta ambos horarios, restaura el mensaje y quita el resaltado. Prueba cambiar de sesión sin quitar primero la selección.</p>
+    <p id="mensaje" class="mensaje" role="status">Elige una sesión.</p>
+    <button id="botonTarde" type="button">Sesión de tarde</button>
+    <button id="botonNoche" type="button">Sesión nocturna</button>
+    <button id="botonQuitar" type="button">Quitar selección</button>
+    <section id="horarioTarde" class="panel" hidden>
+      <h2>Tarde · 17:30</h2>
+    </section>
+    <section id="horarioNoche" class="panel" hidden>
+      <h2>Noche · 21:00</h2>
+    </section>
+  </main>
+</body>
+</html>

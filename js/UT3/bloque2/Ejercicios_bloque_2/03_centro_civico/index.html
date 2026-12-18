@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Borrador de una solicitud</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="area">Centro cívico</p>
+    <h1>Borrador de una solicitud</h1>
+    <p>Antes de pedir una sala, la persona encargada puede corregir o borrar los datos.</p>
+
+    <form id="formulario">
+      <div class="campo">
+        <label for="solicitante">Nombre de la persona</label>
+        <input id="solicitante" name="solicitante" type="text" placeholder="Ej. Ana López">
+      </div>
+      <div class="campo">
+        <label for="motivo">Motivo de la solicitud</label>
+        <input id="motivo" name="motivo" type="text" placeholder="Ej. Reunión vecinal">
+      </div>
+      <button type="submit">Confirmar datos</button>
+      <button id="limpiar" type="button">Limpiar campos</button>
+    </form>
+    <p id="mensaje" role="status"></p>
+
+    <section class="instrucciones" aria-labelledby="enunciado">
+      <h2 id="enunciado">Enunciado</h2>
+      <ul>
+        <li>Al confirmar, pide los datos que falten. Si los dos campos tienen texto, muestra el nombre y el motivo en el mensaje y limpia los campos.</li>
+        <li>Al pulsar «Limpiar campos», restaura el formulario y borra el mensaje. El botón tiene que funcionar aunque el formulario esté incompleto.</li>
+      </ul>
+      <p><strong>Comprueba el resultado.</strong> Con un solo dato escrito, pulsa Limpiar campos. El campo se vacía y no aparece el aviso de validación.</p>
+    </section>
+  </main>
+</body>
+</html>

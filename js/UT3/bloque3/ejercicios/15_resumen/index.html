@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15 · Catálogo de plantas | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 1 &nbsp; / &nbsp; Búsqueda</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Listado</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Catálogo de plantas</h1>
+        </div>
+        <div class="busqueda">
+          <label for="buscar">Buscar por nombre</label>
+          <input type="search" id="buscar" autocomplete="off">
+        </div>
+        <p id="estado-listado" role="status"></p>
+        <div class="tabla">
+          <table aria-label="Catálogo de plantas">
+            <thead>
+              <tr>
+                <th scope="col">Planta</th>
+                <th scope="col">Ubicación</th>
+              </tr>
+            </thead>
+            <!-- Aquí se insertan las filas desde app.js. -->
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">15 &nbsp; / &nbsp; Aprendizaje</p>
+      <h2 id="objetivo">Contar y distinguir mensajes</h2>
+      <p>El filtro ya funciona. Informa de cuántas plantas se ven y explica por qué la tabla puede estar vacía.</p>
+      <ol>
+        <li>Con resultados, muestra «Mostrando X de Y». Calcula ambos valores a partir de los datos.</li>
+        <li>Si hay plantas pero ninguna coincide, muestra «No hay coincidencias». Si el catálogo está vacío, muestra «Todavía no hay plantas».</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Busca «ros» para ver 2 de 5 y «zzz» para ver el aviso. Prueba después con el array inicial vacío y recupera los datos al terminar.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Al recargar se recuperan los datos iniciales.</p>
+    </aside>
+  </main>
+</body>
+</html>

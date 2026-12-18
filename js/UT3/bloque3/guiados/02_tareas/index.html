@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02 · Tareas del equipo | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 2 &nbsp; / &nbsp; Aplicaciones</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Listado</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Tareas del equipo</h1>
+          <button type="button" class="principal" id="anadir">Nueva tarea</button>
+        </div>
+        <div class="busqueda">
+          <label for="buscar">Buscar por nombre</label>
+          <input type="search" id="buscar" autocomplete="off">
+        </div>
+        <p id="estado-listado" role="status"></p>
+        <div class="tabla">
+          <table aria-label="Tareas del equipo">
+            <thead>
+              <tr>
+                <th scope="col">Tarea</th>
+                <th scope="col">Prioridad</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <!-- Aquí se insertan las filas desde app.js. -->
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="vista-formulario" aria-labelledby="titulo-formulario" hidden>
+        <p class="etiqueta">Tareas del equipo</p>
+        <h1 id="titulo-formulario">Nueva tarea</h1>
+        <form id="formulario" autocomplete="off">
+          <label for="nombre">Tarea</label>
+          <input type="text" name="nombre" id="nombre">
+          <label for="categoria">Prioridad</label>
+          <select id="categoria" name="categoria">
+            <option value="">Elige una opción</option>
+            <option value="Alta">Alta</option>
+            <option value="Media">Media</option>
+            <option value="Baja">Baja</option>
+          </select>
+          <p id="aviso-formulario" role="alert"></p>
+          <div class="acciones">
+            <button type="submit" class="principal" id="guardar">Guardar</button>
+            <button type="button" id="cancelar">Cancelar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">02 &nbsp; / &nbsp; Guía con pistas</p>
+      <h2 id="objetivo">Combinar altas, bajas y búsqueda</h2>
+      <p>Desarrolla la agenda del equipo. Las tareas pueden tener el mismo nombre aunque su prioridad sea distinta.</p>
+      <ol>
+        <li>Muestra las tareas y el recuento de visibles sobre el total. Filtra por parte del nombre mientras se escribe, ignorando mayúsculas y espacios de los extremos.</li>
+        <li>Prepara la ficha para añadir tareas. Exige ambos datos y permite cancelar sin guardar. Al guardar, asigna un id nuevo.</li>
+        <li>Incluye «Eliminar» en cada fila. Pide confirmación indicando la tarea y su prioridad. Si se rechaza, no cambies nada.</li>
+        <li>Mantén la búsqueda tras cada operación. Distingue una agenda vacía de una búsqueda sin coincidencias.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Busca «revisar», cancela un borrado y elimina solo la tarea de prioridad baja. Añade «Llamar» sin borrar el filtro. Debe verse 1 de 4. Al limpiar el filtro aparecerán las cuatro.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Al recargar se recuperan los datos iniciales.</p>
+    </aside>
+  </main>
+</body>
+</html>

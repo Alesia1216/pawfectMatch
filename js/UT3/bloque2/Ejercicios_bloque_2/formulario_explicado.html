@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alta de actividades | Sport Center Manager</title>
+  <style>
+    body {
+      max-width: 38rem;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    label { display: block; font-weight: 600; }
+    input, select, button { font: inherit; padding: .35rem .55rem; }
+    #mensaje { min-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Alta de actividades</h1>
+    <form id="formulario">
+      <p>
+        <label for="nombre">Nombre de la actividad</label>
+        <input id="nombre" name="nombre" type="text">
+      </p>
+      <p>
+        <label for="tipo">Tipo de actividad</label>
+        <select id="tipo" name="tipo">
+          <option value="">Elige un tipo</option>
+          <option value="Bienestar">Bienestar</option>
+          <option value="Cardio">Cardio</option>
+          <option value="Fuerza">Fuerza</option>
+        </select>
+      </p>
+      <!-- Guardar envía este formulario porque está dentro de él.
+           Dentro de un <form>, un <button> sin type actúa por defecto como submit.
+           Escribimos type="submit" para que la intención se vea en el HTML.
+           Limpiar campos necesita type="button". Si lo omitiéramos, el botón
+           también enviaría el formulario y podría ejecutar procesarAlta. -->
+      <button type="submit">Guardar</button>
+      <button id="limpiar" type="button">Limpiar campos</button>
+    </form>
+    <p id="mensaje" role="status"></p>
+    <p>Actividades registradas <strong id="total">0</strong></p>
+  </main>
+
+  <script>
+    // 1. Buscamos los elementos del HTML por su id.
+    // # significa que el selector se refiere a un id. Por ejemplo, #tipo busca el select.
+    // Guardamos cada elemento en una constante para usarlo cuando llegue un evento.
+    const formulario = document.querySelector("#formulario");
+    const campoNombre = document.querySelector("#nombre");
+    const campoTipo = document.querySelector("#tipo");
+    const botonLimpiar = document.querySelector("#limpiar");
+    const mensaje = document.querySelector("#mensaje");
+    const total = document.querySelector("#total");
+
+    // 2. Preparamos los datos que la página conserva entre envíos.
+
+    // El array empieza vacío y está fuera de procesarAlta. Así usamos la misma lista cada vez.
+
+    // const fija la referencia al array y push() puede añadir elementos a esa lista.
+
+    // Usamos let para siguienteId porque vamos a cambiar su valor después de cada alta.
+    const actividades = [];
+    let siguienteId = 1;
+
+    function guardarActividad(nombre, tipo) {
+      // Un objeto reúne los datos de un registro. Aquí tiene id, nombre y tipo.
+      // En nombre: nombre, a la izquierda está la propiedad del objeto.
+      // A la derecha está el parámetro con el dato recibido del formulario.
+      const actividad = {
+        id: siguienteId,
+        nombre: nombre,
+        tipo: tipo
+      };
+
+      // push() añade el objeto al final del array. Después avanzamos el contador.
+
+      // El identificador sirve para localizar el registro aunque haya dos nombres iguales.
+
+      // return entrega el objeto a quien llamó a guardarActividad.
+      actividades.push(actividad);
+      siguienteId = siguienteId + 1;
+      return actividad;
+    }
+
+    function procesarAlta(evento) {
+      // 3. El navegador entrega el objeto evento al llamar a procesarAlta.
+      // preventDefault() cancela la acción habitual del envío. El código de la función continúa.
+      evento.preventDefault();
+
+      // value devuelve un texto. En el select es el value de la opción elegida.
+
+      // trim() devuelve el nombre sin los espacios de los extremos. Si solo había espacios, queda vacío.
+      const nombre = campoNombre.value.trim();
+      const tipo = campoTipo.value;
+
+      // Comprobamos cada campo. La primera opción del select tiene value vacío.
+
+      // return termina procesarAlta si falta algún dato. Los campos conservan lo que se ha escrito.
+      if (nombre === "") {
+        mensaje.textContent = "Escribe el nombre de la actividad.";
+        return;
+      }
+
+      if (tipo === "") {
+        mensaje.textContent = "Elige un tipo de actividad.";
+        return;
+      }
+
+      // Tras validar, guardamos un registro y usamos el objeto devuelto para mostrar su nombre.
+
+      // length dice cuántos registros hay. reset() recupera los valores iniciales de los campos.
+
+      // El array sigue en memoria. Al recargar se ejecuta otra vez la declaración de la lista vacía.
+      const actividad = guardarActividad(nombre, tipo);
+      mensaje.textContent = "Actividad registrada: " + actividad.nombre;
+      total.textContent = actividades.length;
+      formulario.reset();
+
+      // Abre la Consola del navegador para ver el id, el nombre y el tipo de cada actividad.
+      console.table(actividades);
+    }
+
+    function limpiarCampos() {
+      // Este botón es de tipo button. Su clic restaura el formulario y borra el aviso.
+      // Las actividades anteriores y su contador siguen disponibles.
+      formulario.reset();
+      mensaje.textContent = "";
+    }
+
+    // 4. Al cargar se conectan estos eventos y el navegador queda a la espera.
+
+    // submit pertenece al formulario y puede llegar con Guardar o con Enter desde el campo de nombre.
+
+    // Limpiar campos tiene su propio click. Pasamos las funciones sin paréntesis.
+    formulario.addEventListener("submit", procesarAlta);
+    botonLimpiar.addEventListener("click", limpiarCampos);
+  </script>
+</body>
+</html>

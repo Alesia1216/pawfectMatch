@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Museo interactivo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Museo interactivo</h1>
+    <p>Al cargar se ve la portada. Los botones «Pintura», «Escultura» y «Fotografía» muestran solo su sala, resaltan el botón elegido y actualizan el mensaje. «Volver a portada» restaura la portada, quita el resaltado y recupera el mensaje inicial.</p>
+    <p id="mensaje" class="mensaje" role="status">Estás en la portada.</p>
+    <button id="botonPintura" type="button">Pintura</button>
+    <button id="botonEscultura" type="button">Escultura</button>
+    <button id="botonFotografia" type="button">Fotografía</button>
+    <button id="botonPortada" type="button">Volver a portada</button>
+    <section id="portada" class="panel">
+      <h2>Portada del museo</h2>
+    </section>
+    <section id="salaPintura" class="panel" hidden>
+      <h2>Sala de pintura</h2>
+    </section>
+    <section id="salaEscultura" class="panel" hidden>
+      <h2>Sala de escultura</h2>
+    </section>
+    <section id="salaFotografia" class="panel" hidden>
+      <h2>Sala de fotografía</h2>
+    </section>
+  </main>
+</body>
+</html>

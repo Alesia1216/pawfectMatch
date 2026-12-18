@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>07 · Agenda de talleres | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 1 &nbsp; / &nbsp; Listados</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Listado</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Agenda de talleres</h1>
+          <button type="button" class="principal" id="anadir">Nuevo taller</button>
+        </div>
+        <p id="estado-listado" role="status"></p>
+        <div class="tabla">
+          <table aria-label="Agenda de talleres">
+            <thead>
+              <tr>
+                <th scope="col">Taller</th>
+                <th scope="col">Aula</th>
+              </tr>
+            </thead>
+            <!-- Aquí se insertan las filas desde app.js. -->
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="vista-formulario" aria-labelledby="titulo-formulario" hidden>
+        <p class="etiqueta">Agenda de talleres</p>
+        <h1 id="titulo-formulario">Nuevo taller</h1>
+        <form id="formulario" autocomplete="off">
+          <label for="nombre">Taller</label>
+          <input type="text" name="nombre" id="nombre">
+          <label for="categoria">Aula</label>
+          <select id="categoria" name="categoria">
+            <option value="">Elige una opción</option>
+            <option value="Aula 1">Aula 1</option>
+            <option value="Aula 2">Aula 2</option>
+            <option value="Aula 3">Aula 3</option>
+          </select>
+          <p id="aviso-formulario" role="alert"></p>
+          <div class="acciones">
+            <button type="submit" class="principal" id="guardar">Guardar</button>
+            <button type="button" id="cancelar">Cancelar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">07 &nbsp; / &nbsp; Cierre de grupo</p>
+      <h2 id="objetivo">Registrar y mostrar un taller</h2>
+      <p>El formulario ya se abre, se cierra y valida los campos. Conecta lo que se guarda con lo que se ve.</p>
+      <ol>
+        <li>Muestra los talleres iniciales en la tabla. Si no queda ninguno, indica que la agenda está vacía.</li>
+        <li>Al guardar, añade el taller con su propio id. Actualiza la tabla y el total antes de volver al listado.</li>
+        <li>Cada taller debe aparecer una sola vez. Cancelar no debe cambiar la agenda.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Añade «Cerámica» y «Grabado». Debe haber cuatro filas. Abre otra ficha y cancela. El total debe seguir en cuatro.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Al recargar se recuperan los datos iniciales.</p>
+    </aside>
+  </main>
+</body>
+</html>

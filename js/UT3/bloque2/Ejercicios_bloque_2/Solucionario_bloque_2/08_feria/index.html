@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscripciones en una feria</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="area">Feria de proyectos</p>
+    <h1>Inscripciones en una feria</h1>
+    <p>La organización quiere saber cuántas personas participarán de forma presencial o en línea.</p>
+
+    <form id="formulario">
+      <div class="campo">
+        <label for="participante">Nombre del participante</label>
+        <input id="participante" name="participante" type="text" placeholder="Ej. Julia Martín">
+      </div>
+      <div class="campo">
+        <label for="modalidad">Modalidad</label>
+        <select id="modalidad" name="modalidad">
+          <option value="">Elige una opción</option>
+          <option value="Presencial">Presencial</option>
+          <option value="En línea">En línea</option>
+        </select>
+      </div>
+      <button type="submit">Inscribir</button>
+      <button id="limpiar" type="button">Limpiar campos</button>
+    </form>
+    <p id="mensaje" role="status"></p>
+    <dl>
+      <div>
+        <dt>Inscripciones válidas</dt>
+        <dd id="total">0</dd>
+      </div>
+      <div>
+        <dt>Presenciales</dt>
+        <dd id="presenciales">0</dd>
+      </div>
+      <div>
+        <dt>En línea</dt>
+        <dd id="online">0</dd>
+      </div>
+    </dl>
+
+    <section class="instrucciones" aria-labelledby="enunciado">
+      <h2 id="enunciado">Enunciado</h2>
+      <ul>
+        <li>Valida el nombre y la modalidad. Guarda cada alta válida como un objeto con id, participante y modalidad. Los id empiezan en 1.</li>
+        <li>Actualiza el total desde el array y aumenta únicamente el contador de la modalidad elegida. Confirma el alta, muestra el array en la consola y restaura el formulario.</li>
+        <li>«Limpiar campos» vacía el borrador y borra el aviso. Los registros y los tres totales se conservan.</li>
+      </ul>
+      <p><strong>Comprueba el resultado.</strong> Registra dos personas presenciales y una en línea. Debes ver 3 en total, 2 presenciales y 1 en línea. Intenta un envío vacío y comprueba que esos valores no cambian.</p>
+    </section>
+  </main>
+</body>
+</html>

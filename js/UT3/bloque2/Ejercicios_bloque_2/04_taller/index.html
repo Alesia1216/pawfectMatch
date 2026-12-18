@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha de reparación</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="area">Taller de bicicletas</p>
+    <h1>Ficha de reparación</h1>
+    <p>El taller prepara una ficha con la bicicleta y el problema detectado.</p>
+
+    <form id="formulario">
+      <div class="campo">
+        <label for="bicicleta">Modelo o nombre de la bicicleta</label>
+        <input id="bicicleta" name="bicicleta" type="text" placeholder="Ej. Urbana azul">
+      </div>
+      <div class="campo">
+        <label for="averia">Avería detectada</label>
+        <input id="averia" name="averia" type="text" placeholder="Ej. Freno trasero">
+      </div>
+      <button type="submit">Preparar ficha</button>
+    </form>
+    <p id="mensaje" role="status"></p>
+
+    <section class="instrucciones" aria-labelledby="enunciado">
+      <h2 id="enunciado">Enunciado</h2>
+      <ul>
+        <li>Valida que ambos campos tengan texto. Si falta alguno, muestra un aviso y conserva lo que se haya escrito.</li>
+        <li>Crea un objeto con las propiedades bicicleta y averia. Muestra el objeto en la consola con console.log().</li>
+        <li>Usa los datos del objeto para mostrar un resumen en la página y restaura el formulario.</li>
+      </ul>
+      <p><strong>Comprueba el resultado.</strong> Prepara una ficha. Comprueba que la consola muestra un objeto con dos propiedades y que el resumen muestra ambos valores.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 · Agenda de visitas | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 1 &nbsp; / &nbsp; Listados</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Visitas previstas</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Agenda de visitas</h1>
+        </div>
+        <ul id="destinos"></ul>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">04 &nbsp; / &nbsp; Aprendizaje</p>
+      <h2 id="objetivo">Dibujar una lista</h2>
+      <p>La agenda contiene cuatro destinos. Cada uno debe ocupar una línea de la lista.</p>
+      <ol>
+        <li>Recorre el array de nombres en su orden original.</li>
+        <li>Crea un elemento de lista por destino, escribe su nombre e insértalo en la lista preparada en el HTML.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Añade «Observatorio» al array y recarga. Deben aparecer cinco destinos sin tocar el HTML.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Guarda los cambios y recarga para probar.</p>
+    </aside>
+  </main>
+</body>
+</html>

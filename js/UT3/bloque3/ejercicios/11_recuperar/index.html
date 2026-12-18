@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11 · Fichas de mascotas | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 1 &nbsp; / &nbsp; Edición</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Listado</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Fichas de mascotas</h1>
+        </div>
+        <div class="tabla">
+          <table aria-label="Fichas de mascotas">
+            <thead>
+              <tr>
+                <th scope="col">Mascota</th>
+                <th scope="col">Especie</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <!-- Aquí se insertan las filas desde app.js. -->
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="vista-formulario" aria-labelledby="titulo-formulario" hidden>
+        <p class="etiqueta">Fichas de mascotas</p>
+        <h1 id="titulo-formulario">Editar mascota</h1>
+        <form id="formulario" autocomplete="off">
+          <label for="nombre">Mascota</label>
+          <input type="text" name="nombre" id="nombre">
+          <label for="categoria">Especie</label>
+          <select id="categoria" name="categoria">
+            <option value="">Elige una opción</option>
+            <option value="Perro">Perro</option>
+            <option value="Gato">Gato</option>
+            <option value="Conejo">Conejo</option>
+          </select>
+          <div class="acciones">
+            <button type="button" id="cancelar">Cancelar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">11 &nbsp; / &nbsp; Aprendizaje</p>
+      <h2 id="objetivo">Recuperar los datos para editar</h2>
+      <p>La clínica ya tiene un botón de edición para cada mascota. Completa la apertura de su ficha.</p>
+      <ol>
+        <li>Localiza el registro a partir del id recibido y recuerda qué id se está editando.</li>
+        <li>Rellena el nombre y la especie antes de abrir la vista del formulario. Aquí solo se pide abrir y cancelar.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Abre la primera Nube y cancela. Abre la última. Debes ver primero Perro y después Conejo. Cambia el nombre y cancela. El listado debe seguir igual.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Al recargar se recuperan los datos iniciales.</p>
+    </aside>
+  </main>
+</body>
+</html>

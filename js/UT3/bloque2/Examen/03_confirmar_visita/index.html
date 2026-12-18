@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirmar una visita</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Confirmar una visita</h1>
+    <form id="formulario">
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text">
+      </div>
+      <div class="campo">
+        <label for="turno">Turno</label>
+        <select id="turno" name="turno">
+          <option value="">Elige un turno</option>
+          <option value="Mañana">Mañana</option>
+          <option value="Tarde">Tarde</option>
+        </select>
+      </div>
+      <button type="submit">Confirmar</button>
+    </form>
+    <p id="mensaje" role="status"></p>
+  </main>
+</body>
+</html>

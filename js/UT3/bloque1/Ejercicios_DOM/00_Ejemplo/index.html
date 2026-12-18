@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de ayuda | Sport Center Manager</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- defer espera a que el navegador lea el HTML antes de ejecutar app.js. -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="tarjeta" class="tarjeta">
+    <h1>Panel de ayuda</h1>
+    <p id="mensaje" role="status">El panel de ayuda está cerrado.</p>
+    <button id="abrir-ayuda" type="button" aria-controls="panel-ayuda" aria-expanded="false">
+      Mostrar ayuda
+    </button>
+
+    <!-- hidden deja el panel oculto al cargar la página. Los id permiten localizar los elementos desde JavaScript. -->
+    <section id="panel-ayuda" aria-labelledby="titulo-ayuda" hidden>
+      <h2 id="titulo-ayuda">Ayuda de Sport Center Manager</h2>
+      <p>Usa el menú principal para consultar los socios y las actividades del centro.</p>
+      <button id="cerrar-ayuda" type="button">Cerrar ayuda</button>
+    </section>
+  </main>
+</body>
+</html>

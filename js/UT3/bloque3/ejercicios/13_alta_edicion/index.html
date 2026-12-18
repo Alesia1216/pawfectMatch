@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13 · Programación de cursos | Bloque 3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <strong>DAM &nbsp; / &nbsp; Desarrollo de Interfaces</strong>
+      <span>Bloque 3 &nbsp; · &nbsp; Fase 1 &nbsp; / &nbsp; Edición</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- La aplicación ocupa esta zona. El enunciado permanece visible al cambiar de vista. -->
+    <div>
+      <section id="vista-listado" aria-labelledby="titulo-listado">
+        <p class="etiqueta">Listado</p>
+        <div class="fila">
+          <h1 id="titulo-listado">Programación de cursos</h1>
+          <button type="button" class="principal" id="anadir">Nuevo curso</button>
+        </div>
+        <div class="tabla">
+          <table aria-label="Programación de cursos">
+            <thead>
+              <tr>
+                <th scope="col">Curso</th>
+                <th scope="col">Nivel</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <!-- Aquí se insertan las filas desde app.js. -->
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="vista-formulario" aria-labelledby="titulo-formulario" hidden>
+        <p class="etiqueta">Programación de cursos</p>
+        <h1 id="titulo-formulario">Nuevo curso</h1>
+        <form id="formulario" autocomplete="off">
+          <label for="nombre">Curso</label>
+          <input type="text" name="nombre" id="nombre">
+          <label for="categoria">Nivel</label>
+          <select id="categoria" name="categoria">
+            <option value="">Elige una opción</option>
+            <option value="Inicial">Inicial</option>
+            <option value="Medio">Medio</option>
+            <option value="Avanzado">Avanzado</option>
+          </select>
+          <p id="aviso-formulario" role="alert"></p>
+          <div class="acciones">
+            <button type="submit" class="principal" id="guardar">Guardar</button>
+            <button type="button" id="cancelar">Cancelar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Instrucciones de la práctica. No tienes que modificar este apartado. -->
+    <aside aria-labelledby="objetivo">
+      <p class="etiqueta">13 &nbsp; / &nbsp; Cierre de grupo</p>
+      <h2 id="objetivo">Compartir un formulario</h2>
+      <p>El centro usa la misma ficha para dar de alta un curso y para modificar uno existente.</p>
+      <ol>
+        <li>Al añadir, abre la ficha vacía. Al editar, recupera el registro correcto. Adapta el título y el botón a cada operación.</li>
+        <li>Guarda solo datos válidos. Crea un registro con id nuevo o modifica el original según corresponda. Actualiza la tabla y vuelve.</li>
+        <li>Al cancelar, descarta los cambios. Una edición anterior nunca debe afectar a un alta nueva.</li>
+      </ol>
+      <div class="prueba">
+        <h3>Comprueba tu trabajo</h3>
+        <p>Edita Inglés, escribe «Francés» y cancela. Crea «Italiano». Cambia después su nivel. Deben quedar cuatro cursos, incluido Inglés.</p>
+      </div>
+      <p class="nota">Completa solo <strong>app.js</strong>. Al recargar se recuperan los datos iniciales.</p>
+    </aside>
+  </main>
+</body>
+</html>

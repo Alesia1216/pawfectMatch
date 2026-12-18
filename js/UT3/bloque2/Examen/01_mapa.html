@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div id="panel" hidden>
+        <p>La entrada está junto al puente</p>
+    </div>
+
+    <div>
+        <button id="botonMostrar">Mostrar mapa</button>
+        <button id="botonOcultar" hidden>Cerrar mapa</button>
+    </div>
+
+    <script>
+        const panel = document.getElementById("panel");
+        const botonMostrar = document.getElementById("botonMostrar")
+        const botonOcultar = document.getElementById("botonOcultar")
+
+
+        botonMostrar.addEventListener("click", () => {
+            panel.hidden = false;
+            botonOcultar.hidden = false;
+        })
+
+        botonOcultar.addEventListener("click", () => {
+            panel.hidden = true;
+            botonOcultar.hidden = true;
+        })
+
+    </script>
+</body>
+</html>
