@@ -1,3 +1,17 @@
+Apuntes_bloque_2_formula
+rios
+27,5 kB
+Apuntes_bloque_3_listados_js
+_visual
+204,9 kB
+Examen_Alesia
+Sera
+9 kB
+
+lee esta teoria de javascript html y DOM y resumeme  como usar las partes importantes en el codigo. El zip que te he pasado es lo que ya se hacer (obvia todo eso y explicame lo que no uso en el zip)
+
+Voy a leer los dos apuntes y tu examen para quedarme solo con lo que todavía no usas.
+
 He comparado los dos apuntes con tu examen. Ya usas hidden, classList.add/remove, addEventListener (click y submit), preventDefault, value, trim, return, objetos, push, length y console.table.
 
 Lo nuevo es casi todo del bloque 3, y se resume en una idea: el array guarda los datos; cuando cambia, vuelves a dibujar la pantalla. Los ejemplos siguen tu ejercicio 04.
@@ -159,3 +173,240 @@ Fallos que he visto en tu examen
 02: cambias la clase, pero falta cambiar el texto a "Modo lectura" o "Modo proyección".
 03: falta trim(), y al limpiar pones " " (un espacio), así que el siguiente envío acepta un nombre vacío. Usa formulario.reset().
 04: guardas horas: 5 en todos los partes; debe ser horasAGastarPorParte.
+
+hazme un ejemplo entero que tenga todo (lo anterior y lo de ahora). el index.html y el js
+
+Voy a montar un ejemplo completo sobre tu ejercicio 04, con todo lo que ya sabías y lo nuevo en un solo proyecto.
+
+Te he dejado index.html y app.js, además de styles.css (el tuyo del 04 con unas pocas reglas añadidas) para que se vea bien. Pon los tres en la misma carpeta y abre index.html. Solo he comprobado que app.js no tiene errores de sintaxis; no lo he probado en el navegador.
+
+El app.js está dividido en 10 bloques numerados con comentarios.
+
+Lo que ya sabías:
+
+Navegación con hidden.
+Validación con submit, preventDefault, trim y return.
+Objeto con id, equipo, tipo y horas, y push al array.
+Total con length y console.table.
+Clases con classList.add/remove, ahora para el aviso en verde o rojo.
+
+Lo nuevo:
+
+querySelectorAll + for...of (bloque 3): la función mostrar() oculta todas las secciones menos una, y así no repites cuatro líneas en cada botón.
+currentTarget (bloque 3): los dos botones "Volver" comparten volverAlMenu, y la función mira cuál se pulsó.
+confirm (bloques 3 y 7): al cerrar turno y al borrar un parte.
+focus() (bloques 3, 5 y 6): el cursor va al campo del equipo.
+reset() (bloque 5): lo usa prepararAlta(), tanto para el botón "Limpiar campos" como al guardar.
+find y idEnEdicion (bloques 5 y 6): la misma ficha sirve para crear y para editar. Si idEnEdicion es null es un alta; si no, modificas el objeto existente.
+findIndex + splice (bloque 7): borrar por id, no por posición.
+createElement + append (bloque 8): crearFila() construye cada <tr>.
+Función flecha en el clic (bloque 8): () => borrar(parte.id) hace que cada botón conozca su fila.
+classList.toggle (bloque 8): el botón "Hecho" tacha la fila.
+filter + includes + toLowerCase (bloque 9): el buscador.
+Evento input (bloque 9): el buscador se actualiza al escribir y al borrar.
+
+Cambios respecto a tu examen:
+
+Variable horasLibres: las horas ahora viven en una variable y no se leen de textContent. Así no hace falta Number().
+Aviso tras limpiar: avisar(...) va después de prepararAlta(), porque si no, el reset borra el aviso.
+Edición y horas: al editar, las horas del parte original se suman a las libres antes de comprobar. Si pasas de presencial a remota no te rechaza por error.
+actualizarListado(): es la única función que repinta. La llamas al guardar, borrar, buscar, abrir la consulta y al arrancar. Si algo no se actualiza en pantalla, es que falta esa llamada.
+
+Prueba esta secuencia: registra dos presenciales, borra una y comprueba que vuelven 2 horas. Después edita la otra a "Revisión remota" y busca por parte del nombre.
+
+Index
+Código
+·HTML
+App
+Código
+·JS
+Styles
+Código
+·CSS
+
+que es esto: (
+
+    mensaje.classList.remove("ok", "error");
+
+) (
+
+    campoEquipo.focus();
+
+) (
+
+    const original = arrayPartes.find(p => p.id === idEnEdicion);  // undefined si es alta
+
+) (
+
+    console.table(arrayPartes);
+
+) (resumeme el metodo
+
+   ===================================================== */
+function borrar(id) {
+    const posicion = arrayPartes.findIndex(p => p.id === id);
+    if (posicion === -1) {
+        return;                                        // ese id ya no existe
+    }
+    const parte = arrayPartes[posicion];
+    if (!window.confirm("¿Borrar el parte de " + parte.equipo + "?")) {
+        return;
+    }
+
+    horasLibres = horasLibres + parte.horas;           // devuelve las horas
+    arrayPartes.splice(posicion, 1);                   // quita 1 elemento en esa posición
+    if (idEnEdicion === id) {
+        prepararAlta();                                // estaba abierto en la ficha
+    }
+    actualizarListado();
+}
+
+) (
+
+    const boton = document.createElement("button");
+
+) (
+
+        fila.append(celda);
+
+) (
+
+        p.equipo.toLowerCase().includes(texto)
+
+)
+
+Las líneas sueltas
+
+mensaje.classList.remove("ok", "error");
+Quita las clases ok y error del elemento mensaje. Si no las tiene, no pasa nada. Se hace antes de poner la clase que toca, para que no queden las dos a la vez (verde y rojo).
+
+campoEquipo.focus();
+Pone el cursor dentro del campo del equipo, como si el usuario hubiera hecho clic en él. Así puede escribir directamente.
+
+const original = arrayPartes.find(p => p.id === idEnEdicion);
+find recorre el array y devuelve el primer objeto que cumple la condición p.id === idEnEdicion. Si no encuentra ninguno, devuelve undefined. Cuando idEnEdicion es null (alta nueva), no coincide ningún id y original queda undefined. Por eso luego se puede preguntar if (original) para saber si estás editando o creando.
+
+console.table(arrayPartes);
+Muestra el array como una tabla en la consola del navegador (F12 → Consola). Sirve para comprobar los datos mientras programas. El usuario no lo ve.
+
+const boton = document.createElement("button");
+Crea un <button> nuevo en memoria. Todavía no se ve en la página hasta que lo metes en algún elemento con append.
+
+fila.append(celda);
+Mete celda (un <td>) dentro de fila (un <tr>), al final. Es lo que hace visible lo que creaste con createElement. Se encadena así: td dentro de tr, tr dentro de tbody, y tbody ya está en la página.
+
+p.equipo.toLowerCase().includes(texto)
+Se lee de izquierda a derecha:
+
+p.equipo es el nombre del equipo del parte.
+.toLowerCase() lo pasa a minúsculas.
+.includes(texto) devuelve true si ese nombre contiene lo que se escribió en el buscador.
+
+Ambos lados van en minúsculas para que "PC" y "pc" coincidan. Si texto está vacío (""), includes da true para todo, y por eso se muestran todos los partes.
+
+Resumen del método borrar(id)
+
+Borra un parte a partir de su id, en 6 pasos:
+
+Busca la posición. findIndex devuelve en qué lugar del array está el parte con ese id, o -1 si no existe.
+Si no existe (-1), return y se corta la función.
+Guarda el parte en una variable (parte) para poder usar su equipo y sus horas después.
+Pide confirmación. confirm devuelve true o false. Con ! se pregunta "¿dijo que no?". Si es así, return y no se borra nada.
+Devuelve las horas y borra. Suma las horas del parte a horasLibres. Luego splice(posicion, 1) quita 1 elemento del array a partir de esa posición.
+Limpia y repinta. Si el parte borrado estaba abierto en la ficha de edición, prepararAlta() la deja vacía. Después actualizarListado() vuelve a dibujar la tabla sin ese parte.
+
+cuando hace esto const boton = document.createElement("button");
+ cuando hace el append
+
+Ambas cosas pasan cada vez que se ejecuta actualizarListado(), una vez por cada parte visible.
+
+Cuándo se ejecuta actualizarListado()
+Al arrancar la página.
+Al pulsar "Consultar turno".
+Al guardar un parte (alta o edición).
+Al borrar un parte.
+Cada vez que escribes o borras algo en el buscador.
+Qué pasa dentro, en orden
+
+Por cada parte, actualizarListado() ejecuta cuerpo.append(crearFila(parte)). Primero se evalúa crearFila(parte):
+
+document.createElement("tr") crea la fila, aún en memoria.
+En el for, por cada dato crea un td, le pone el texto y hace fila.append(celda).
+Crea el td de acciones.
+Llega a acciones.append(crearBoton(...), crearBoton(...), crearBoton(...)). JavaScript evalúa primero los argumentos, así que aquí es donde se ejecuta createElement("button"), tres veces seguidas (Editar, Borrar y Hecho). Cada botón nace con su texto y su addEventListener.
+Con los tres botones ya creados, se ejecuta el acciones.append(...): los botones entran dentro del td.
+fila.append(acciones) mete ese td dentro del tr.
+return fila devuelve la fila terminada.
+
+Ahora, con la fila lista, se ejecuta cuerpo.append(fila). Solo en este momento aparece en pantalla. Todo lo anterior ocurría en memoria.
+
+Dos consecuencias
+Cada vez que repintas, cuerpo.textContent = "" borra todas las filas y se vuelven a crear desde cero, botones incluidos. Por eso no se acumulan listeners duplicados.
+Si creas un elemento y nunca haces append de él en algo que ya esté en la página, no se ve.
+    boton.setAttribute("hidden", true)
+
+esto esta bien?
+
+Funciona, pero no es la forma recomendada. Es mejor esta:
+
+javascript
+boton.hidden = true;
+Por qué
+
+hidden es un atributo booleano: si existe en el elemento, está oculto, sea cual sea su valor. Con setAttribute("hidden", true) el HTML queda así:
+
+html
+<button hidden="true">
+
+Se oculta, pero solo porque el atributo está presente. El "true" no significa nada. Eso lleva a una trampa:
+
+javascript
+boton.setAttribute("hidden", false);   // ¡SIGUE oculto!
+
+El atributo sigue existiendo con el valor "false", y para el navegador eso es "oculto".
+
+Cómo hacerlo bien
+Con la propiedad hidden, que es lo que usas en el resto del código:
+javascript
+boton.hidden = true;    // ocultar
+boton.hidden = false;   // mostrar
+Si quieres usar atributos de verdad, para quitarlo hay que borrarlo:
+javascript
+boton.setAttribute("hidden", "");   // ocultar
+boton.removeAttribute("hidden");    // mostrar
+
+setAttribute está bien para atributos con valor real (type, placeholder, href...), pero para hidden, disabled o checked conviene usar la propiedad directa.
+
+funciona con todos los atributos?
+
+No con todos, pero sí con los más habituales. Para muchos atributos existe una propiedad con el mismo nombre (o muy parecido) que puedes usar directamente.
+
+Propiedades que sí funcionan
+Atributo HTML	Propiedad JS	Ejemplo
+hidden	hidden	boton.hidden = true
+disabled	disabled	boton.disabled = true
+checked	checked	casilla.checked = true
+type	type	boton.type = "button"
+id	id	div.id = "caja"
+placeholder	placeholder	campo.placeholder = "Buscar"
+href, src	href, src	enlace.href = "https://..."
+value	value	campo.value = "hola"
+
+Con los booleanos (hidden, disabled, checked) se usa true o false.
+
+Donde cambia el nombre
+class se llama className como propiedad (div.className = "caja"). Mejor usar classList.add/remove/toggle, que ya conoces.
+for (en un <label>) se llama htmlFor.
+Donde no hay propiedad
+Los atributos que inventas o personalizas, como data-destino="menu", no tienen propiedad directa. Ahí hay que usar:
+javascript
+boton.setAttribute("data-destino", "menu");
+boton.getAttribute("data-destino");
+boton.removeAttribute("data-destino");
+aria-label y otros atributos de accesibilidad: usa setAttribute("aria-label", "Cerrar").
+Regla práctica
+Si el atributo tiene propiedad (hidden, disabled, type, id, value...), usa la propiedad.
+Si no la tiene (data-*, aria-*), usa setAttribute.
+Para clases, usa siempre classList.
+
+
