@@ -1,0 +1,81 @@
+PRUEBA PRÁCTICA 
+Gestión de incidencias informáticas
+
+Podéis consultar los apuntes durante la prueba.
+
+EL ENCARGO
+
+El centro necesita una aplicación para registrar las incidencias de sus
+equipos informáticos. La aplicación tiene dos vistas, Listado y Formulario.
+Recibís el HTML y el CSS preparados y un app.js con cuatro incidencias.
+Completad app.js. Se puntuará cada apartado por separado.
+
+Cada incidencia tiene un ID, un nombre de equipo y una prioridad (Baja,
+Media o Alta). Un mismo equipo puede tener varias incidencias. Los datos
+se mantienen en memoria mientras la página está abierta.
+
+1. MOSTRAR EL LISTADO · 1,5 PUNTOS
+Al abrir la aplicación, debe verse el listado con las cuatro incidencias.
+Genera con JavaScript una fila por incidencia, con ID, equipo, prioridad
+y botones Editar y Eliminar. Cada actualización debe mantener la cabecera
+y reflejar los datos actuales sin duplicar filas.
+
+2. BUSCAR, FILTRAR Y CONTAR · 2 PUNTOS
+El buscador se aplica mientras se escribe. Compara por parte del nombre
+del equipo, ignorando mayúsculas y espacios al principio y al final del
+texto escrito. Con el buscador vacío se admite cualquier nombre.
+
+El filtro de prioridad se aplica al cambiar de opción. Con «Todas» se
+admite cualquier prioridad. Cada fila visible debe coincidir con los dos
+filtros que estén seleccionados en ese momento.
+
+Usa length para mostrar «Mostrando X de Y». X es el número de incidencias
+visibles e Y el número total guardado. Si el total es mayor que cero y
+ninguna coincide, añade el aviso «No hay coincidencias». Si el array está
+vacío, muestra «Mostrando 0 de 0» y «No hay incidencias registradas».
+
+3. CAMBIAR DE VISTA Y CANCELAR · 1 PUNTO
+Usa hidden para alternar entre el listado y el formulario dentro de la
+misma página. Al pulsar «Nueva incidencia», abre una ficha vacía.
+«Cancelar» descarta lo escrito y vuelve al listado sin guardar cambios.
+
+4. AÑADIR Y EDITAR · 3,5 PUNTOS
+Usa el mismo formulario para las dos operaciones. El nombre del equipo
+es obligatorio y debe contener algún carácter distinto de un espacio.
+También hay que elegir una prioridad. Si falta algún dato, muestra un
+aviso y deja el formulario abierto con lo escrito.
+
+Al añadir, guarda una incidencia con un ID nuevo. La primera nueva recibe
+el 5. Los ID aumentan de uno en uno al guardar un alta válida. Si borras
+una incidencia, su ID no se puede volver a asignar.
+
+Al pulsar «Editar», abre la ficha con los datos de esa fila. Al guardar,
+actualiza esa incidencia, conservando su ID y el total de registros.
+Tras un guardado válido, vuelve al listado actualizado.
+
+5. ELIMINAR · 1 PUNTO
+Antes de borrar, pide confirmación indicando el nombre del equipo y el
+ID. Si se acepta, elimina solo la incidencia seleccionada y actualiza
+la tabla. Si se cancela, conserva la incidencia y el listado actual.
+
+6. CONSERVAR LOS FILTROS · 1 PUNTO
+Al guardar, cancelar o eliminar, conserva el texto del buscador y la
+prioridad seleccionada. Una incidencia añadida o editada que no cumpla los
+filtros queda guardada y se podrá ver al quitar los filtros.
+
+COMPROBACIÓN ANTES DE ENTREGAR
+
+Empieza con los datos iniciales. Los ID 1 y 3 se llaman «Impresora de
+recepción» y tienen prioridad Alta y Baja, respectivamente.
+
+1. Escribe «  IMPRESORA  » (con espacios) y elige Alta. Debe verse 1 de 4,
+   solo el ID 1.
+2. Edita el ID 1 y cambia su prioridad a Media. Guarda. Los filtros siguen
+   activos. Debe verse 0 de 4 y el aviso «No hay coincidencias».
+3. Con los mismos filtros, añade «Impresora de dirección» con prioridad
+   Alta. Debe recibir el ID 5 y verse 1 de 5.
+4. Pulsa «Eliminar» en el ID 5 y cancela. Debe seguir viéndose 1 de 5.
+   Repite y acepta. Debe verse 0 de 4.
+5. Borra el texto del buscador y selecciona Todas. Deben aparecer los ID
+   1, 2, 3 y 4. El ID 1 debe conservar la prioridad Media.
+

@@ -233,7 +233,6 @@ function crearFila(parte) {
 
     return fila;
 }
-
 /* =====================================================
    9. ACTUALIZAR PANTALLA  (filter, includes, toLowerCase, input)
    ===================================================== */

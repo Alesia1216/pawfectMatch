@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión de incidencias</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <section id="vista-listado" aria-labelledby="titulo-listado">
+      <header class="cabecera">
+        <h1 id="titulo-listado">Gestión de incidencias</h1>
+        <button id="anadir" class="principal" type="button">Nueva incidencia</button>
+      </header>
+
+      <div class="controles">
+        <div>
+          <label for="buscar">Buscar por equipo</label>
+          <input id="buscar" type="search" autocomplete="off">
+        </div>
+        <div>
+          <label for="filtro-prioridad">Filtrar por prioridad</label>
+          <select id="filtro-prioridad">
+            <option value="todas">Todas</option>
+            <option value="Alta">Alta</option>
+            <option value="Media">Media</option>
+            <option value="Baja">Baja</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="contador" role="status"></p>
+      <p id="estado-listado" role="status"></p>
+      <div class="tabla">
+        <table aria-label="Incidencias informáticas">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Equipo</th>
+              <th scope="col">Prioridad</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </div>
+      <p id="resumen"></p>
+    </section>
+
+    <section id="vista-formulario" aria-labelledby="titulo-formulario" hidden>
+      <h1 id="titulo-formulario">Nueva incidencia</h1>
+      <form id="formulario" autocomplete="off">
+        <label for="equipo">Nombre del equipo</label>
+        <input id="equipo" name="equipo" type="text">
+        <label for="prioridad">Prioridad</label>
+        <select id="prioridad" name="prioridad">
+          <option value="">Elige una prioridad</option>
+          <option value="Alta">Alta</option>
+          <option value="Media">Media</option>
+          <option value="Baja">Baja</option>
+        </select>
+        <p id="aviso-formulario" role="alert"></p>
+        <div class="acciones">
+          <button id="guardar" class="principal" type="submit">Guardar</button>
+          <button id="cancelar" type="button">Cancelar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
